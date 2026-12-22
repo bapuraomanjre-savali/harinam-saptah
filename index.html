@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
-    /* 5 LIGHT DEVOTIONAL THEMES */
+    /* 5 LIGHT DEVOTIONAL 3D THEMES */
     :root, html[data-theme="bhagva"] {
       --p: #d9530a; --p2: #ea6615; --pd: #8c2f03; --ac: #c98a1a; --acs: #fde68a;
       --bg: #f5e6d3; --sh: #fff8ee; --ct: #ffffff; --cb: #fff9f1;
@@ -70,7 +70,7 @@
     .app-shell { width: 100%; padding: 12px 12px 24px; display: flex; flex-direction: column; gap: 15px; }
     .app-shell > *, .card-3d > * { min-width: 0; word-break: break-word; overflow-wrap: anywhere; }
 
-    /* Petals */
+    /* Floating Petals */
     .petals-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .petals-layer.off { display: none; }
     .petal {
@@ -175,13 +175,37 @@
     .ticker-vp { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
     .ticker-tr { display: inline-block; padding-left: 100%; font-weight: 700; color: var(--pd); animation: mScroll 24s linear infinite; }
 
-    /* Live, Abhang, Saints, Speaker, Nityakram */
+    /* Live & Video Frames */
     .video-box {
       width: 100%; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden;
       background: linear-gradient(145deg, var(--rb), #3b1405); border: 2px solid var(--bs);
       display: flex; align-items: center; justify-content: center;
     }
-    .video-box iframe { width: 100%; height: 100%; border: 0; }
+    .live-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+    .live-tab-btn {
+      min-height: 38px; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--bs);
+      background: var(--ti); color: var(--pd); font-size: 13px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 3px 0 var(--b3); transition: transform .1s;
+    }
+    .live-tab-btn:active { transform: translateY(2px); }
+    .live-tab-btn.active { background: linear-gradient(180deg, var(--p2), var(--p)); color: #fff; border-color: var(--pd); box-shadow: 0 3px 0 var(--pd); }
+    .live-frame-9-16 {
+      width: 100%; max-width: 290px; margin: 6px auto 0; aspect-ratio: 9 / 16;
+      border-radius: 18px; overflow: hidden; background: #120904;
+      border: 3px solid #fff; box-shadow: 0 10px 22px -6px var(--sd), 0 0 0 2px var(--bs);
+    }
+    .live-frame-16-9 {
+      width: 100%; margin: 6px auto 0; aspect-ratio: 16 / 9;
+      border-radius: 16px; overflow: hidden; background: #120904;
+      border: 3px solid #fff; box-shadow: 0 10px 22px -6px var(--sd), 0 0 0 2px var(--bs);
+    }
+    .live-frame-9-16 iframe, .live-frame-16-9 iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .live-frame-9-16 video, .live-frame-16-9 video { width: 100%; height: 100%; object-fit: cover; background: #000; display: block; }
+    .live-caption { text-align: center; font-size: 13px; font-weight: 700; color: var(--pd); margin-top: 8px; padding: 5px 10px; border-radius: 10px; background: var(--ti); }
+    .prog-wrap { width: 100%; height: 10px; border-radius: 999px; background: #f3e2ce; overflow: hidden; border: 1px solid #d4b08a; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--p2), #15803d); transition: width .15s linear; }
+
+    /* Abhang, Saints, Speaker, Nityakram */
     .abhang-box {
       background: var(--ti); border-left: 4px solid var(--p); border-radius: 12px; padding: 11px 13px;
       font-size: 14.5px; font-weight: 700; color: var(--pd); white-space: pre-line; text-align: center; line-height: 1.8;
@@ -236,7 +260,7 @@
     .gold-rib h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: #7c2d12; }
     .gold-rib p { margin: 0; font-size: 13.5px; font-weight: 700; white-space: pre-line; }
 
-    /* Annadate, Smart Gallery, Accordions */
+    /* Annadate, Smart Gallery, Custom 3D Accordions */
     .anna-list { display: flex; flex-direction: column; gap: 8px; }
     .anna-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 12px; background: var(--ti); border: 1px solid var(--bs); }
     .anna-num { width: 26px; height: 26px; min-width: 26px; border-radius: 50%; background: var(--p); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
@@ -256,18 +280,18 @@
     .gal-media img { width: 100%; height: 100%; object-fit: cover; }
     .gal-cap { padding: 6px 4px 2px; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
 
-    details.acc-3d {
+    .acc-3d {
       background: linear-gradient(180deg, var(--ct), var(--cb)); border: 1px solid var(--bs);
       border-bottom: 4px solid var(--b3); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 14px -6px var(--sd);
     }
-    details.acc-3d summary {
-      list-style: none; cursor: pointer; padding: 11px 14px; font-size: 15px; font-weight: 800;
-      color: var(--pd); background: var(--ti); display: flex; align-items: center; justify-content: space-between;
+    .acc-btn {
+      width: 100%; border: 0; cursor: pointer; padding: 11px 14px; font-size: 15px; font-weight: 800;
+      color: var(--pd); background: var(--ti); display: flex; align-items: center; justify-content: space-between; text-align: left;
     }
-    details.acc-3d summary::-webkit-details-marker { display: none; }
-    details.acc-3d summary::after { content: "▾"; font-size: 17px; color: var(--p); }
-    details.acc-3d[open] summary::after { content: "▴"; }
-    .acc-body { padding: 11px 14px; font-size: 13.8px; line-height: 1.7; }
+    .acc-arrow { font-size: 16px; color: var(--p); transition: transform .2s; }
+    .acc-3d.open .acc-arrow { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 11px 14px; font-size: 13.8px; line-height: 1.7; }
+    .acc-3d.open .acc-body { display: block; }
     .pill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill-tag { padding: 4px 11px; border-radius: 999px; background: var(--ti); border: 1px solid var(--bs); color: var(--pd); font-size: 12.8px; font-weight: 700; }
 
@@ -368,7 +392,7 @@
   </style>
 </head><div id="eruda" style="all: initial;"></div><div class="__chobitsu-hide__" style="all: initial;"></div>
 <body style="">
-  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+  <div class="petals-layer" id="petalLayer" aria-hidden="true"></div>
 
   <div class="page-wrap">
     <div class="mantra"><span>श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी • श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी • श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी • श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी •</span></div>
@@ -408,7 +432,7 @@
         <p class="invite-txt" id="elInvite">सर्व भाविक भक्तांना कळविण्यात आनंद होतो की, आमचे येथे श्री. पांडुरंग कृपे करून श्रीमद भागवत कथा ज्ञानयज्ञ व ग्रंथराज ज्ञानेश्वरी पारायण सोहळा आयोजित केला आहे. तरी सर्व पंचक्रोशीतील भाविक भक्तांनी जास्तीत जास्त संख्येने उपस्थित राहून या सर्व कार्यक्रमाचा अवश्य लाभ घ्यावा, ही आपणास नम्र विनंती प्रार्थना आहे. हेच आपणास निमंत्रण.... श्री. ह.भ.प. आदरणीय मंडळी...</p>
       </section>
 
-      <!-- 5. सप्ताह दर्शन लाईव्ह (TOGGLEABLE) -->
+      <!-- 5. सप्ताह दर्शन लाईव्ह (TOGGLEABLE + 9:16 & 16:9 VIDEO + YOUTUBE) -->
       <section class="card-3d" id="liveSection">
         <div class="sec-head"><span class="sec-ic">📺</span><h2 class="sec-title" id="elLiveTitle">सप्ताह दर्शन लाईव्ह</h2></div>
         <div id="elLiveNote" style="font-size:13.5px;font-weight:700;color:var(--mu);">गावाबाहेर राहणाऱ्या भाविकांसाठी रोजच्या कीर्तनाचे व काल्याचे थेट प्रक्षेपण</div>
@@ -432,7 +456,7 @@
       <!-- 8. दिवस १ ते ८ कीर्तनकार वेळापत्रक -->
       <section class="card-3d">
         <div class="sec-head"><span class="sec-ic">📅</span><h2 class="sec-title">दिवस १ ते ८ कीर्तन सोहळा</h2></div>
-        <div class="day-grid" id="dayPills"><button type="button" class="day-btn active" data-action="select-day" data-day="0">दिवस १</button><button type="button" class="day-btn" data-action="select-day" data-day="1">दिवस २</button><button type="button" class="day-btn" data-action="select-day" data-day="2">दिवस ३</button><button type="button" class="day-btn" data-action="select-day" data-day="3">दिवस ४</button><button type="button" class="day-btn" data-action="select-day" data-day="4">दिवस ५</button><button type="button" class="day-btn" data-action="select-day" data-day="5">दिवस ६</button><button type="button" class="day-btn" data-action="select-day" data-day="6">दिवस ७</button><button type="button" class="day-btn" data-action="select-day" data-day="7">दिवस ८ (काला)</button></div>
+        <div class="day-grid" id="dayPills"><button type="button" class="day-btn active" data-action="select-day" data-idx="0">दिवस १</button><button type="button" class="day-btn" data-action="select-day" data-idx="1">दिवस २</button><button type="button" class="day-btn" data-action="select-day" data-idx="2">दिवस ३</button><button type="button" class="day-btn" data-action="select-day" data-idx="3">दिवस ४</button><button type="button" class="day-btn" data-action="select-day" data-idx="4">दिवस ५</button><button type="button" class="day-btn" data-action="select-day" data-idx="5">दिवस ६</button><button type="button" class="day-btn" data-action="select-day" data-idx="6">दिवस ७</button><button type="button" class="day-btn" data-action="select-day" data-idx="7">दिवस ८ (काला)</button></div>
         <button type="button" class="btn-3d soft sm btn-full" id="toggleAllDaysBtn" data-action="toggle-all-days">सर्व ८ दिवस एकत्र पहा</button>
         <div id="daysContainer" style="display:flex;flex-direction:column;gap:12px;"><div class="day-card"><div class="day-top"><span class="day-tag">दिवस १</span><span style="font-size:12.5px;font-weight:700;color:var(--pd);">मार्गशीर्ष शु. ५ शके १९४८ | दि. १४-१२-२०२६, सोमवार • </span></div><div class="k-row"><div class="port-76"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" fill="#ffedd5"></rect><circle cx="40" cy="29" r="13" fill="#b45309"></circle><path d="M16 74 C16 49 64 49 64 74 Z" fill="#c2410c"></path><line x1="40" y1="18" x2="40" y2="27" stroke="#fff8eb" stroke-width="2.5"></line></svg></div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:800;color:var(--pd);line-height:1.5;">श्री.प.पू.ह.भ.प. कु. श्रावणीदिदी गणेश पा. गाडे शेलगावकर</div><div style="font-size:12.5px;font-weight:700;color:var(--p);margin-top:2px;">⏰ वेळ : रात्री ०८:०० ते ११:००</div></div></div><div style="display:flex;flex-direction:column;gap:6px;"><div class="info-strip"><strong>☀️ नाष्टा</strong>दशरथ शंकरराव पा. शिंदे हालनीकर</div><div class="info-strip"><strong>🍛 दुपारी पंगत</strong>कैलासराव गुरुजी कदम, विजय पा. कदम, उध्दव गंगाराम सोंळुके</div><div class="info-strip"><strong>🌙 सायंकाळी पंगत</strong>माणिकराव दिगंबरराव पा. मुनूरकर</div></div></div></div>
         <div class="gold-rib">
@@ -460,12 +484,12 @@
         <div class="gal-grid" id="galleryGrid"><div class="gal-card ori-9-16" data-action="open-lightbox" data-idx="0"><div class="gal-media"><img src="https://res.cloudinary.com/iaivjboj/image/upload/v1797905867/ih9pntdozo6kdefogoiu.jpg" alt="सप्ताह क्षणचित्र" loading="lazy"></div><div class="gal-cap">सप्ताह क्षणचित्र</div></div><div class="gal-card ori-9-16" data-action="open-lightbox" data-idx="1"><div class="gal-media"><img src="https://res.cloudinary.com/iaivjboj/image/upload/v1797905851/tqwmkb2wxii87c1pnlj4.jpg" alt="सप्ताह क्षणचित्र" loading="lazy"></div><div class="gal-cap">सप्ताह क्षणचित्र</div></div></div>
       </section>
 
-      <!-- 11. कलाकार व भजनी मंडळी अॅकॉर्डियन -->
+      <!-- 11. कलाकार व भजनी मंडळी अॅकॉर्डियन (EVENT DELEGATED) -->
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <details class="acc-3d"><summary>🎶 गायनाचार्य (११)</summary><div class="acc-body" id="gaynaView">श्री.ह.भ.प. विष्णू महाराज तांदळीकर, श्री.ह.भ.प. व्यंकट महाराज एकलारकर, श्री.ह.भ.प. जिवन पा. रत्नाळीकर, श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अनील पाटील पांगरीकर, श्री.ह.भ.प. अशोक महाराज बिलनाळकर, श्री.ह.भ.प. दत्तरामजी वाघाळकर, श्री.ह.भ.प. दशरथजी अमृतावाड हाडोळी, श्री.ह.भ.प. जनार्धन पा. जामगावकर, श्री.ह.भ.प. रावसाहेब पा. सावंत गोरठा</div></details>
-        <details class="acc-3d"><summary>🥁 मृदंगावादक (१०)</summary><div class="acc-body" id="mrudangView">श्री.ह.भ.प. मनोज शिंगनगावकर, श्री.ह.भ.प. राम महाराज ठाकूर चिंचाळा, श्री.ह.भ.प. सुरेश होंडाळे शेलगावकर, श्री.ह.भ.प. विराजगी मिरेवाड गोरठा, श्री.ह.भ.प. साहेबराव गोळेगाव, श्री.ह.भ.प. प्रकाशराव अमृतावाड हाडोळी, श्री.ह.भ.प. नाना पा. कामनगावकर, श्री.ह.भ.प. साहेबराव पा. खंगे इज्जतगाव बर्डी, श्री.ह.भ.प. लक्ष्मण दंतपल्ले कामकणी, श्री.ह.भ.प. सोमनाथ महाराज करखेली</div></details>
-        <details class="acc-3d"><summary>🙏 काळका भजन (३)</summary><div class="acc-body" id="kalakaView">श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अशोक महाराज बिलनाळ</div></details>
-        <details class="acc-3d"><summary>🚩 पंचक्रोशीतील भजनी मंडळी (१२)</summary><div class="acc-body" id="mandalsView"><div class="pill-tags"><span class="pill-tag">जामगाव</span><span class="pill-tag">गोरठा</span><span class="pill-tag">सिंदी</span><span class="pill-tag">कळगाव</span><span class="pill-tag">हाडोळी</span><span class="pill-tag">कुदळा</span><span class="pill-tag">तुराटी</span><span class="pill-tag">भायेगाव</span><span class="pill-tag">इज्जतगाव</span><span class="pill-tag">हुंडा</span><span class="pill-tag">कामनगाव</span><span class="pill-tag">मुक्ताई महिला हरिपाठ भजनी मंडळ</span><span class="pill-tag">महादेव मंदिर</span><span class="pill-tag">शेलगाव</span></div></div></details>
+        <div class="acc-3d"><button type="button" class="acc-btn" data-action="toggle-acc"><span>🎶 गायनाचार्य (११)</span><span class="acc-arrow">▾</span></button><div class="acc-body" id="gaynaView">श्री.ह.भ.प. विष्णू महाराज तांदळीकर, श्री.ह.भ.प. व्यंकट महाराज एकलारकर, श्री.ह.भ.प. जिवन पा. रत्नाळीकर, श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अनील पाटील पांगरीकर, श्री.ह.भ.प. अशोक महाराज बिलनाळकर, श्री.ह.भ.प. दत्तरामजी वाघाळकर, श्री.ह.भ.प. दशरथजी अमृतावाड हाडोळी, श्री.ह.भ.प. जनार्धन पा. जामगावकर, श्री.ह.भ.प. रावसाहेब पा. सावंत गोरठा</div></div>
+        <div class="acc-3d"><button type="button" class="acc-btn" data-action="toggle-acc"><span>🥁 मृदंगावादक (१०)</span><span class="acc-arrow">▾</span></button><div class="acc-body" id="mrudangView">श्री.ह.भ.प. मनोज शिंगनगावकर, श्री.ह.भ.प. राम महाराज ठाकूर चिंचाळा, श्री.ह.भ.प. सुरेश होंडाळे शेलगावकर, श्री.ह.भ.प. विराजगी मिरेवाड गोरठा, श्री.ह.भ.प. साहेबराव गोळेगाव, श्री.ह.भ.प. प्रकाशराव अमृतावाड हाडोळी, श्री.ह.भ.प. नाना पा. कामनगावकर, श्री.ह.भ.प. साहेबराव पा. खंगे इज्जतगाव बर्डी, श्री.ह.भ.प. लक्ष्मण दंतपल्ले कामकणी, श्री.ह.भ.प. सोमनाथ महाराज करखेली</div></div>
+        <div class="acc-3d"><button type="button" class="acc-btn" data-action="toggle-acc"><span>🙏 काळका भजन (३)</span><span class="acc-arrow">▾</span></button><div class="acc-body" id="kalakaView">श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अशोक महाराज बिलनाळ</div></div>
+        <div class="acc-3d"><button type="button" class="acc-btn" data-action="toggle-acc"><span>🚩 पंचक्रोशीतील भजनी मंडळी (१२)</span><span class="acc-arrow">▾</span></button><div class="acc-body" id="mandalsView"><div class="pill-tags"><span class="pill-tag">जामगाव</span><span class="pill-tag">गोरठा</span><span class="pill-tag">सिंदी</span><span class="pill-tag">कळगाव</span><span class="pill-tag">हाडोळी</span><span class="pill-tag">कुदळा</span><span class="pill-tag">तुराटी</span><span class="pill-tag">भायेगाव</span><span class="pill-tag">इज्जतगाव</span><span class="pill-tag">हुंडा</span><span class="pill-tag">कामनगाव</span><span class="pill-tag">मुक्ताई महिला हरिपाठ भजनी मंडळ</span><span class="pill-tag">महादेव मंदिर</span><span class="pill-tag">शेलगाव</span></div></div></div>
       </div>
 
       <!-- 12. सौजन्य व सेवा सहयोगी -->
@@ -487,21 +511,21 @@
       <div class="util-bar">
         <span class="util-pill" id="viewCountChip" style="cursor:default;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          <span id="viewCountNum">१०</span>
+          <span id="viewCountNum">१३</span>
         </span>
         <button type="button" class="util-pill is-on" id="petalToggleBtn" data-action="toggle-petals">🌸 फुले</button>
         <button type="button" class="util-pill is-on" id="musicBtn" data-action="toggle-music">🔊 संगीत चालू</button>
       </div>
 
       <!-- 16. EDITABLE FOOTER -->
-      <footer class="footer-box"><div id="footerCreditText">डिजिटल रचना - सावली क्रियशन 79722 16993 (फक्त व्हाट्सअप करा )</div></footer>
+      <footer class="footer-box" id="footerBox"><div id="footerCreditText">डिजिटल रचना - सावली क्रियशन</div></footer>
     </main>
 
     <div class="mantra bot"><span>श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी • श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी • श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी • श्री विठ्ठल विठ्ठल श्री राम कृष्ण हरी •</span></div>
   </div>
 
   <audio id="bgAudio" loop="" playsinline="" preload="none"></audio>
-  <div class="toast" id="toastBanner"></div>
+  <div class="toast" id="toast"></div>
 
   <!-- LIGHTBOX -->
   <div class="modal-bg" id="lightboxModal">
@@ -548,28 +572,35 @@
 
   <!-- ISOLATED BOOT CONFIG -->
   <script id="app-boot-config">
-window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-2026","pinHash":"c6e4154d","encKey":"bg7kCtxePxDPaY8m","encFb":"ChNDGzBOV0ojGTIxDTAVCg0LU0YnER4EJRQwfRMtXA9MAV4ZJhYZFjURK34CNlU=","encCn":"CwZeHSkWFw8=","encPr":"DwNCBHIBEQ8=","seedState":{"meta":{"realViews":0},"config":{"theme":"bhagva","showYear1":true,"year1Title":"वर्ष ५७ वे","year1Sub":"परंपरागत वर्ष","showYear2":true,"year2Title":"वर्धपन वर्ष २ रे","year2Sub":"वर्ष दुसरे","showLive":true,"liveTitle":"सप्ताह दर्शन लाईव्ह","liveNote":"गावाबाहेर राहणाऱ्या भाविकांसाठी रोजच्या कीर्तनाचे व काल्याचे थेट प्रक्षेपण","liveUrl":"https://www.instagram.com/reel/DhMYoaWoldA/?avpt=MXdibXN1dmRkazh5bw==","showViewCounter":true,"footerCredit":"डिजिटल रचना - सावली क्रियशन 79722 16993 (फक्त व्हाट्सअप करा )","customAudioUrl":"","customAudioName":"","mapQuery":"Shelgaon Railway Station Umri Nanded","audioUrl":""},"deityLine":"।। श्री गणेश प्रसन्न ।। • ।। श्री महारुद्र हनुमान प्रसन्न ।। • ।। श्री शिव पार्वती प्रसन्न ।। • ।। श्री विठ्ठल रुक्मीणी प्रसन्न ।। • ।। श्री रामसिता प्रसन्न ।। • ।। श्री गोपालकृष्ण प्रसन्न ।। • ।। श्री दत्तात्रय प्रसन्न ।।","occasion":"श्री महारुद्र हनुमान, श्री. विठ्ठल रुक्मीणी, श्री. गणेश, श्री. महादेव मुर्ती प्राणप्रतिष्ठापणा व कलशारोहण द्वितीय वर्धपन दिनानिमित्त,","mainTitle":"श्रीमद भागवत कथा ज्ञानयज्ञ व अखंड हरिनाम सप्ताह","parayanSub":"ग्रंथराज ज्ञानेश्वरी पारायण सोहळा","village":"मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.","startDate":"मार्गशीर्ष शु. ५ शके १९४८ | दि. १४-१२-२०२६, रोज सोमवार","endDate":"मार्गशीर्ष शु. १२ शके १९४८ | दि. २१-१२-२०२६, रोज सोमवार","countdownIso":"2026-12-14T08:00:00+05:30","tickerText":"दररोज रात्री ८ ते ११ ह.भ.प. यांचे हरिकीर्तन व नंतर हरिजागर भजन • दि. २० डिसेंबर रोजी सायं. ४ ते ६ भव्य दिंडी मिरवणूक सोहळा • दि. २१ डिसेंबर रोजी सकाळी ९ ते १२ काल्याचे कीर्तन व महाप्रसाद.","abhang":"सुंदर ते ध्यान उभे विटेवरी । कर कटावरी ठेवोनिया ॥ तुळसीहार गळा कासे पितांबर । आवडे निरंतर हेचि ध्यान ॥","invite":"सर्व भाविक भक्तांना कळविण्यात आनंद होतो की, आमचे येथे श्री. पांडुरंग कृपे करून श्रीमद भागवत कथा ज्ञानयज्ञ व ग्रंथराज ज्ञानेश्वरी पारायण सोहळा आयोजित केला आहे. तरी सर्व पंचक्रोशीतील भाविक भक्तांनी जास्तीत जास्त संख्येने उपस्थित राहून या सर्व कार्यक्रमाचा अवश्य लाभ घ्यावा, ही आपणास नम्र विनंती प्रार्थना आहे. हेच आपणास निमंत्रण.... श्री. ह.भ.प. आदरणीय मंडळी...","heroPhoto":"https://res.cloudinary.com/iaivjboj/image/upload/v1797911249/odlhbuyqjvvbeo9touhg.jpg","saints":[{"name":"ब्रम्हलीन ह.भ.प. तुळशिदास महाराज","photo":"","place":"शिव आश्रम, बेंद्रा शेलगाव"},{"name":"ब्रम्हलीन ह.भ.प. राम महाराज","photo":"","place":"श्री दत्त मंदिर, शेलगाव"},{"name":"श्री श्री १०८ दंडीस्वामी महंत","photo":"","place":"कृपा आशीर्वाद"}],"speaker":{"parampara":"श्री संत मारोती महाराज दस्तापुरकर यांचे नातू","name":"श्री.प.पू.ह.भ.प. कृष्णा महाराज दस्तापुरकर","photo":"","synth":"समर्थ म. पांचाळ","tabla":"दादाराव कोस्टेकर","octopad":"श्रावण म. सुरवसे","banjo":"साहेबराव पा. कदम शेलगावकर","singer":"माऊली म. सूर्यवंशी"},"leadVyas":"ह.भ.प. बालाजी महाराज ठाकूर चिंचाळकर","leadBhajan":"ह.भ.प. व्यंकट महाराज एकलारकर, ह.भ.प. सिद्धेश्वर महाराज खैरगावकर","leadNote":"दररोज एका गावाचे भजन असेल.","nityakram":[{"act":"🪔 काकडा आरती भजन","time":"पहाटे ४ ते ६"},{"act":"📖 ज्ञानेश्वरी पारायण","time":"सकाळी ७ ते १०"},{"act":"🎶 गाथा भजन","time":"सकाळी १०:३० ते १२"},{"act":"📜 श्रीमद भागवत कथा","time":"दुपारी १ ते ४"},{"act":"🙏 हरीपाठ","time":"सायंकाळी ५ ते ६"},{"act":"🎤 हरिकीर्तन व नंतर हरीजागर भजन","time":"रात्री ८ ते ११"}],"days":[{"date":"","dupari":"कैलासराव गुरुजी कदम, विजय पा. कदम, उध्दव गंगाराम सोंळुके","kirtankar":"श्री.प.पू.ह.भ.प. कु. श्रावणीदिदी गणेश पा. गाडे शेलगावकर","label":"दिवस १","nasta":"दशरथ शंकरराव पा. शिंदे हालनीकर","photo":"","sayankali":"माणिकराव दिगंबरराव पा. मुनूरकर","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. ५ शके १९४८ | दि. १४-१२-२०२६, सोमवार","yajman":""},{"dupari":"दशरथ पा., आनंदराव पा., शेषराव पा., दिगंबर पा., गोविंदराव पा., भगवान पा. कदम","kirtankar":"श्री.प.पू.ह.भ.प. रामकृष्ण महाराज लोहगावकर (श्रीक्षेत्र पंढरपूर)","label":"दिवस २","nasta":"शिवराज साहेबराव पा. कदम","photo":"","sayankali":"बालाजी पा., नागोराव बा.पा. (गुरुजी), गणेशराव पा., तानाजी पा., ज्ञानेश्वर पा. कदम","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. ६ शके १९४८ | दि. १५-१२-२०२६, मंगळवार","yajman":""},{"dupari":"वसंतराव रामजी मामा हाडोळे, गंगाधर रामजी पा. कदम","kirtankar":"श्री.प.पू.ह.भ.प. कु. स्नेहलताई पाटील (जामनेर, जि. जळगाव)","label":"दिवस ३","nasta":"गुलाब श्रीनिवासराव शेख","photo":"","sayankali":"श्री. नारायण पाटील यांचा पूर्ण वाडा","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. ७ शके १९४८ | दि. १६-१२-२०२६, बुधवार","yajman":"सौ. शोभाबाई संजय पा. कदम (उपसरपंच)"},{"dupari":"विठ्ठल पा., बापुराव स.पा., शंकर सं.पा., चंद्रकांत ज.पा., तानाजी मा.पा. यांची पूर्ण भावकी","kirtankar":"श्री.प.पू.ह.भ.प. काशीनाथ महाराज पु. फुलकळसकर","label":"दिवस ४","nasta":"संभाजी लक्ष्मण पा. कहाळे","photo":"","sayankali":"माळी पाटील यांची पूर्ण भावकी","special":"","time":"रात्री ८ ते ११","tithi":"मार्गशीर्ष शु. ८ शके १९४८ | दि. १७-१२-२०२६, गुरुवार","yajman":""},{"dupari":"गंगाराम पा. यांचा वाडा पूर्ण भावकी","kirtankar":"श्री.प.पू.ह.भ.प. विश्वनाथ महाराज काकांडीकर","label":"दिवस ५","nasta":"श्री. शिवाजी गंगाराम पा. कोतवालवाडे","photo":"","sayankali":"गंगाराम पा. यांचा वाडा पूर्ण भावकी","special":"","time":"रात्री ८ ते ११","tithi":"मार्गशीर्ष शु. ९ शके १९४८ | दि. १८-१२-२०२६, शुक्रवार","yajman":"बालासाहेब किशनराव पा. कदम"},{"dupari":"लक्ष्मण गंगाराम पा. कदम (बालाजी) यांचा वाडा","kirtankar":"श्री.प.पू.ह.भ.प. वारकरी भूषण माऊली महाराज सिंदगीकर","label":"दिवस ६","nasta":"श्रीराम शंकरराव तुमानेवार","photo":"","sayankali":"बंकटराव देवराव पा. कदम, नामदेव देवराव पा. कदम","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. १० शके १९४८ | दि. १९-१२-२०२६, शनिवार","yajman":"श्री. गोविंदराव गंगाधरराव खदगावे"},{"dupari":"खटाळे, हाडोळे, तुमानेवार पूर्ण मंडळी","kirtankar":"श्री.प.पू.ह.भ.प. प्रभाकर महाराज झोलकर (नाना)","label":"दिवस ७","nasta":"तुकाराम शंकरराव सूर्यवंशी, प्रकाश ज्ञानबा सूर्यवंशी","photo":"","sayankali":"केशव बा.पा., बाबुराव पा., रा.पा., शिवाजी सं.पा. कदम, प्रकाश शं.पा. कदम, लक्ष्मण ध. सूर्यवंशी, संभाजी दि. हाडोळे","special":"दि. २०/१२/२०२६ रोजी सकाळी ७ ते १० ज्ञानेश्वरी वाचन व पूजन, स. १०:३० ते १२ गाथा भजन पूजन, दुपारी १ ते ३ श्रीमद भागवत कथा व पूजन, सायं. ४ ते ६ दिंडी मिरवणूक सोहळा होईल.","time":"रात्री ८ ते ११","tithi":"मार्गशीर्ष मोक्षदा एकादशी शके १९४८ | दि. २०-१२-२०२६, रविवार","yajman":"नागोराव दत्तराम पा. कदम"},{"dupari":"महाप्रसाद : सार्वजनिक गावकरी मंडळी, शेलगाव","kirtankar":"महंत उद्धव महाराज मंडलीक (श्रीक्षेत्र नेवासा) — काल्याचे कीर्तन","label":"दिवस ८ (काला)","nasta":"समस्त राजे पाटील परिवार","photo":"","sayankali":"","special":"काल्याच्या कीर्तनानंतर सार्वजनिक गावकरी मंडळी, शेलगाव यांच्या वतीने महाप्रसाद वितरण होईल.","time":"स. ०९:०० ते १२ वा.","tithi":"मार्गशीर्ष शु. १२ शके १९४८ | दि. २१-१२-२०२६, सोमवार","yajman":"बालाजी नामदेवराव पा. कदम"}],"specialHighlight":"दि. २० डिसेंबर रोजी सकाळी ७ ते १० ज्ञानेश्वरी वाचन व पूजन, दुपारी १ ते ३ श्रीमद भागवत कथा व पूजन आणि सायंकाळी ४ ते ६ भव्य दिंडी मिरवणूक सोहळा.\nदि. २१ डिसेंबर रोजी सकाळी ९ ते १२ काल्याचे कीर्तन व नंतर सार्वजनिक गावकरी मंडळी, शेलगाव यांच्या वतीने महाप्रसाद.","gallery":[{"aspect":"9:16","caption":"सप्ताह क्षणचित्र","orientation":"9:16","url":"https://res.cloudinary.com/iaivjboj/image/upload/v1797905867/ih9pntdozo6kdefogoiu.jpg"},{"aspect":"9:16","caption":"सप्ताह क्षणचित्र","orientation":"9:16","url":"https://res.cloudinary.com/iaivjboj/image/upload/v1797905851/tqwmkb2wxii87c1pnlj4.jpg"}],"gayna":"श्री.ह.भ.प. विष्णू महाराज तांदळीकर, श्री.ह.भ.प. व्यंकट महाराज एकलारकर, श्री.ह.भ.प. जिवन पा. रत्नाळीकर, श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अनील पाटील पांगरीकर, श्री.ह.भ.प. अशोक महाराज बिलनाळकर, श्री.ह.भ.प. दत्तरामजी वाघाळकर, श्री.ह.भ.प. दशरथजी अमृतावाड हाडोळी, श्री.ह.भ.प. जनार्धन पा. जामगावकर, श्री.ह.भ.प. रावसाहेब पा. सावंत गोरठा","mrudang":"श्री.ह.भ.प. मनोज शिंगनगावकर, श्री.ह.भ.प. राम महाराज ठाकूर चिंचाळा, श्री.ह.भ.प. सुरेश होंडाळे शेलगावकर, श्री.ह.भ.प. विराजगी मिरेवाड गोरठा, श्री.ह.भ.प. साहेबराव गोळेगाव, श्री.ह.भ.प. प्रकाशराव अमृतावाड हाडोळी, श्री.ह.भ.प. नाना पा. कामनगावकर, श्री.ह.भ.प. साहेबराव पा. खंगे इज्जतगाव बर्डी, श्री.ह.भ.प. लक्ष्मण दंतपल्ले कामकणी, श्री.ह.भ.प. सोमनाथ महाराज करखेली","kalaka":"श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अशोक महाराज बिलनाळ","mandals":"जामगाव, गोरठा, सिंदी, कळगाव, हाडोळी, कुदळा, तुराटी, भायेगाव, इज्जतगाव, हुंडा, कामनगाव, मुक्ताई महिला हरिपाठ भजनी मंडळ, महादेव मंदिर, शेलगाव","sponsors":"शिवम साऊंड सर्व्हिस, गारगोटवाडी (भोकर)\nमहाराष्ट्र डेकोरेशन, टेंट हाऊस, उमरी","venueAddr":"श्री. महारुद्र हनुमान मंदिर, श्री. रुक्मीणीपांडुरंग मंदिर, मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.","travelTip":"शेलगाव हे गाव नांदेड–निजामाबाद रेल्वे लाईनवर शेलगाव रे.स्टे. आहे व नांदेड–मुखेड–उमरी–धर्माबाद रोडवर बस स्टॉप आहे.","contacts":[{"name":"अध्यक्ष / संपर्क प्रमुख","phone":"9404641161"},{"name":"सप्ताह नियोजन समिती","phone":"9420257461"},{"name":"अन्नदान व सेवा संपर्क","phone":"7350436351"}],"organizer":"समस्त गावकरी मंडळी, शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.","kathaTitle":"श्रीमद भागवत कथा ज्ञानयज्ञ","phones":"गोविंद पा. कदम - 9404641161, 9420257461, 7350436351","qrUrl":"","saptahTitle":"व अखंड हरिनाम सप्ताह","upiId":"","views":110,"yearTrad":"वर्ष ५७ वे","yearTradSub":"मागील चालत आलेल्या परंपरेचे","yearVardh":"वर्धपन वर्ष २ रे","yearVardhSub":"वर्ष दुसरे","_updatedAt":1797929374998,"_rev":1,"pinHash":"c6e4154d"}};
+window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-2026","pinHash":"c6e4154d","encKey":"WMkpd3Q7idhWXfX8","encFb":"PzkfABcJfhgaBR42NA91XzghD10AVjdWHAgceioSPFp5KwICAVEwRAwNB3k7CTU=","encCn":"PiwCBg5RPl0=","encPr":"OikeH1VGOF0=","seedState":{"meta":{"realViews":0},"config":{"theme":"bhagva","showBadge1":true,"badge1Title":"वर्ष ५७ वे","badge1Sub":"परंपरागत वर्ष","showBadge2":true,"badge2Title":"वर्धपन वर्ष २ रे","badge2Sub":"वर्ष दुसरे","showLive":true,"liveTitle":"सप्ताह दर्शन लाईव्ह","liveNote":"गावाबाहेर राहणाऱ्या भाविकांसाठी रोजच्या कीर्तनाचे व काल्याचे थेट प्रक्षेपण","liveUrl":"https://www.instagram.com/reel/DhMYoaWoldA/?avpt=MXdibXN1dmRkazh5bw==","liveVideoUrl":"","liveVideoAspect":"auto","liveVideoDetectedAspect":"16:9","liveVideoCaption":"","showViewCounter":true,"showFooter":true,"footerText":"डिजिटल रचना - सावली क्रियशन","customAudioUrl":"","customAudioName":"","countdownIso":"2026-12-14T08:00:00+05:30","mapQuery":"Shelgaon Railway Station Umri Nanded","audioUrl":"","footerCredit":"डिजिटल रचना - सावली क्रियशन 79722 16993 (फक्त व्हाट्सअप करा )"},"deityLine":"।। श्री गणेश प्रसन्न ।। • ।। श्री महारुद्र हनुमान प्रसन्न ।। • ।। श्री शिव पार्वती प्रसन्न ।। • ।। श्री विठ्ठल रुक्मीणी प्रसन्न ।। • ।। श्री रामसिता प्रसन्न ।। • ।। श्री गोपालकृष्ण प्रसन्न ।। • ।। श्री दत्तात्रय प्रसन्न ।।","occasion":"श्री महारुद्र हनुमान, श्री. विठ्ठल रुक्मीणी, श्री. गणेश, श्री. महादेव मुर्ती प्राणप्रतिष्ठापणा व कलशारोहण द्वितीय वर्धपन दिनानिमित्त,","mainTitle":"श्रीमद भागवत कथा ज्ञानयज्ञ व अखंड हरिनाम सप्ताह","parayanSub":"ग्रंथराज ज्ञानेश्वरी पारायण सोहळा","village":"मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.","startDate":"मार्गशीर्ष शु. ५ शके १९४८ | दि. १४-१२-२०२६, रोज सोमवार","endDate":"मार्गशीर्ष शु. १२ शके १९४८ | दि. २१-१२-२०२६, रोज सोमवार","tickerText":"दररोज रात्री ८ ते ११ ह.भ.प. यांचे हरिकीर्तन व नंतर हरिजागर भजन • दि. २० डिसेंबर रोजी सायं. ४ ते ६ भव्य दिंडी मिरवणूक सोहळा • दि. २१ डिसेंबर रोजी सकाळी ९ ते १२ काल्याचे कीर्तन व महाप्रसाद.","abhang":"सुंदर ते ध्यान उभे विटेवरी । कर कटावरी ठेवोनिया ॥ तुळसीहार गळा कासे पितांबर । आवडे निरंतर हेचि ध्यान ॥","invite":"सर्व भाविक भक्तांना कळविण्यात आनंद होतो की, आमचे येथे श्री. पांडुरंग कृपे करून श्रीमद भागवत कथा ज्ञानयज्ञ व ग्रंथराज ज्ञानेश्वरी पारायण सोहळा आयोजित केला आहे. तरी सर्व पंचक्रोशीतील भाविक भक्तांनी जास्तीत जास्त संख्येने उपस्थित राहून या सर्व कार्यक्रमाचा अवश्य लाभ घ्यावा, ही आपणास नम्र विनंती प्रार्थना आहे. हेच आपणास निमंत्रण.... श्री. ह.भ.प. आदरणीय मंडळी...","heroPhoto":"https://res.cloudinary.com/iaivjboj/image/upload/v1797911249/odlhbuyqjvvbeo9touhg.jpg","saints":[{"name":"ब्रम्हलीन ह.भ.प. तुळशिदास महाराज","photo":"","place":"शिव आश्रम, बेंद्रा शेलगाव"},{"name":"ब्रम्हलीन ह.भ.प. राम महाराज","photo":"","place":"श्री दत्त मंदिर, शेलगाव"},{"name":"श्री श्री १०८ दंडीस्वामी महंत","photo":"","place":"कृपा आशीर्वाद"}],"speaker":{"parampara":"श्री संत मारोती महाराज दस्तापुरकर यांचे नातू","name":"श्री.प.पू.ह.भ.प. कृष्णा महाराज दस्तापुरकर","photo":"","synth":"समर्थ म. पांचाळ","tabla":"दादाराव कोस्टेकर","octopad":"श्रावण म. सुरवसे","banjo":"साहेबराव पा. कदम शेलगावकर","singer":"माऊली म. सूर्यवंशी"},"leadVyas":"ह.भ.प. बालाजी महाराज ठाकूर चिंचाळकर","leadBhajan":"ह.भ.प. व्यंकट महाराज एकलारकर, ह.भ.प. सिद्धेश्वर महाराज खैरगावकर","leadNote":"दररोज एका गावाचे भजन असेल.","nityakram":[{"act":"🪔 काकडा आरती भजन","time":"पहाटे ४ ते ६"},{"act":"📖 ज्ञानेश्वरी पारायण","time":"सकाळी ७ ते १०"},{"act":"🎶 गाथा भजन","time":"सकाळी १०:३० ते १२"},{"act":"📜 श्रीमद भागवत कथा","time":"दुपारी १ ते ४"},{"act":"🙏 हरीपाठ","time":"सायंकाळी ५ ते ६"},{"act":"🎤 हरिकीर्तन व नंतर हरीजागर भजन","time":"रात्री ८ ते ११"}],"days":[{"date":"","dupari":"कैलासराव गुरुजी कदम, विजय पा. कदम, उध्दव गंगाराम सोंळुके","kirtankar":"श्री.प.पू.ह.भ.प. कु. श्रावणीदिदी गणेश पा. गाडे शेलगावकर","label":"दिवस १","nasta":"दशरथ शंकरराव पा. शिंदे हालनीकर","photo":"","sayankali":"माणिकराव दिगंबरराव पा. मुनूरकर","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. ५ शके १९४८ | दि. १४-१२-२०२६, सोमवार","yajman":""},{"dupari":"दशरथ पा., आनंदराव पा., शेषराव पा., दिगंबर पा., गोविंदराव पा., भगवान पा. कदम","kirtankar":"श्री.प.पू.ह.भ.प. रामकृष्ण महाराज लोहगावकर (श्रीक्षेत्र पंढरपूर)","label":"दिवस २","nasta":"शिवराज साहेबराव पा. कदम","photo":"","sayankali":"बालाजी पा., नागोराव बा.पा. (गुरुजी), गणेशराव पा., तानाजी पा., ज्ञानेश्वर पा. कदम","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. ६ शके १९४८ | दि. १५-१२-२०२६, मंगळवार","yajman":""},{"dupari":"वसंतराव रामजी मामा हाडोळे, गंगाधर रामजी पा. कदम","kirtankar":"श्री.प.पू.ह.भ.प. कु. स्नेहलताई पाटील (जामनेर, जि. जळगाव)","label":"दिवस ३","nasta":"गुलाब श्रीनिवासराव शेख","photo":"","sayankali":"श्री. नारायण पाटील यांचा पूर्ण वाडा","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. ७ शके १९४८ | दि. १६-१२-२०२६, बुधवार","yajman":"सौ. शोभाबाई संजय पा. कदम (उपसरपंच)"},{"dupari":"विठ्ठल पा., बापुराव स.पा., शंकर सं.पा., चंद्रकांत ज.पा., तानाजी मा.पा. यांची पूर्ण भावकी","kirtankar":"श्री.प.पू.ह.भ.प. काशीनाथ महाराज पु. फुलकळसकर","label":"दिवस ४","nasta":"संभाजी लक्ष्मण पा. कहाळे","photo":"","sayankali":"माळी पाटील यांची पूर्ण भावकी","special":"","time":"रात्री ८ ते ११","tithi":"मार्गशीर्ष शु. ८ शके १९४८ | दि. १७-१२-२०२६, गुरुवार","yajman":""},{"dupari":"गंगाराम पा. यांचा वाडा पूर्ण भावकी","kirtankar":"श्री.प.पू.ह.भ.प. विश्वनाथ महाराज काकांडीकर","label":"दिवस ५","nasta":"श्री. शिवाजी गंगाराम पा. कोतवालवाडे","photo":"","sayankali":"गंगाराम पा. यांचा वाडा पूर्ण भावकी","special":"","time":"रात्री ८ ते ११","tithi":"मार्गशीर्ष शु. ९ शके १९४८ | दि. १८-१२-२०२६, शुक्रवार","yajman":"बालासाहेब किशनराव पा. कदम"},{"dupari":"लक्ष्मण गंगाराम पा. कदम (बालाजी) यांचा वाडा","kirtankar":"श्री.प.पू.ह.भ.प. वारकरी भूषण माऊली महाराज सिंदगीकर","label":"दिवस ६","nasta":"श्रीराम शंकरराव तुमानेवार","photo":"","sayankali":"बंकटराव देवराव पा. कदम, नामदेव देवराव पा. कदम","special":"","time":"रात्री ०८:०० ते ११:००","tithi":"मार्गशीर्ष शु. १० शके १९४८ | दि. १९-१२-२०२६, शनिवार","yajman":"श्री. गोविंदराव गंगाधरराव खदगावे"},{"dupari":"खटाळे, हाडोळे, तुमानेवार पूर्ण मंडळी","kirtankar":"श्री.प.पू.ह.भ.प. प्रभाकर महाराज झोलकर (नाना)","label":"दिवस ७","nasta":"तुकाराम शंकरराव सूर्यवंशी, प्रकाश ज्ञानबा सूर्यवंशी","photo":"","sayankali":"केशव बा.पा., बाबुराव पा., रा.पा., शिवाजी सं.पा. कदम, प्रकाश शं.पा. कदम, लक्ष्मण ध. सूर्यवंशी, संभाजी दि. हाडोळे","special":"दि. २०/१२/२०२६ रोजी सकाळी ७ ते १० ज्ञानेश्वरी वाचन व पूजन, स. १०:३० ते १२ गाथा भजन पूजन, दुपारी १ ते ३ श्रीमद भागवत कथा व पूजन, सायं. ४ ते ६ दिंडी मिरवणूक सोहळा होईल.","time":"रात्री ८ ते ११","tithi":"मार्गशीर्ष मोक्षदा एकादशी शके १९४८ | दि. २०-१२-२०२६, रविवार","yajman":"नागोराव दत्तराम पा. कदम"},{"dupari":"महाप्रसाद : सार्वजनिक गावकरी मंडळी, शेलगाव","kirtankar":"महंत उद्धव महाराज मंडलीक (श्रीक्षेत्र नेवासा) — काल्याचे कीर्तन","label":"दिवस ८ (काला)","nasta":"समस्त राजे पाटील परिवार","photo":"","sayankali":"","special":"काल्याच्या कीर्तनानंतर सार्वजनिक गावकरी मंडळी, शेलगाव यांच्या वतीने महाप्रसाद वितरण होईल.","time":"स. ०९:०० ते १२ वा.","tithi":"मार्गशीर्ष शु. १२ शके १९४८ | दि. २१-१२-२०२६, सोमवार","yajman":"बालाजी नामदेवराव पा. कदम"}],"specialHighlight":"दि. २० डिसेंबर रोजी सकाळी ७ ते १० ज्ञानेश्वरी वाचन व पूजन, दुपारी १ ते ३ श्रीमद भागवत कथा व पूजन आणि सायंकाळी ४ ते ६ भव्य दिंडी मिरवणूक सोहळा.\nदि. २१ डिसेंबर रोजी सकाळी ९ ते १२ काल्याचे कीर्तन व नंतर सार्वजनिक गावकरी मंडळी, शेलगाव यांच्या वतीने महाप्रसाद.","gallery":[{"aspect":"9:16","caption":"सप्ताह क्षणचित्र","orientation":"9:16","url":"https://res.cloudinary.com/iaivjboj/image/upload/v1797905867/ih9pntdozo6kdefogoiu.jpg"},{"aspect":"9:16","caption":"सप्ताह क्षणचित्र","orientation":"9:16","url":"https://res.cloudinary.com/iaivjboj/image/upload/v1797905851/tqwmkb2wxii87c1pnlj4.jpg"}],"gayna":"श्री.ह.भ.प. विष्णू महाराज तांदळीकर, श्री.ह.भ.प. व्यंकट महाराज एकलारकर, श्री.ह.भ.प. जिवन पा. रत्नाळीकर, श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अनील पाटील पांगरीकर, श्री.ह.भ.प. अशोक महाराज बिलनाळकर, श्री.ह.भ.प. दत्तरामजी वाघाळकर, श्री.ह.भ.प. दशरथजी अमृतावाड हाडोळी, श्री.ह.भ.प. जनार्धन पा. जामगावकर, श्री.ह.भ.प. रावसाहेब पा. सावंत गोरठा","mrudang":"श्री.ह.भ.प. मनोज शिंगनगावकर, श्री.ह.भ.प. राम महाराज ठाकूर चिंचाळा, श्री.ह.भ.प. सुरेश होंडाळे शेलगावकर, श्री.ह.भ.प. विराजगी मिरेवाड गोरठा, श्री.ह.भ.प. साहेबराव गोळेगाव, श्री.ह.भ.प. प्रकाशराव अमृतावाड हाडोळी, श्री.ह.भ.प. नाना पा. कामनगावकर, श्री.ह.भ.प. साहेबराव पा. खंगे इज्जतगाव बर्डी, श्री.ह.भ.प. लक्ष्मण दंतपल्ले कामकणी, श्री.ह.भ.प. सोमनाथ महाराज करखेली","kalaka":"श्री.ह.भ.प. सिद्धेश्वर महाराज खैरगाव, श्री.ह.भ.प. संतोष महाराज बितनाळ, श्री.ह.भ.प. अशोक महाराज बिलनाळ","mandals":"जामगाव, गोरठा, सिंदी, कळगाव, हाडोळी, कुदळा, तुराटी, भायेगाव, इज्जतगाव, हुंडा, कामनगाव, मुक्ताई महिला हरिपाठ भजनी मंडळ, महादेव मंदिर, शेलगाव","sponsors":"शिवम साऊंड सर्व्हिस, गारगोटवाडी (भोकर)\nमहाराष्ट्र डेकोरेशन, टेंट हाऊस, उमरी","venueAddr":"श्री. महारुद्र हनुमान मंदिर, श्री. रुक्मीणीपांडुरंग मंदिर, मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.","travelTip":"शेलगाव हे गाव नांदेड–निजामाबाद रेल्वे लाईनवर शेलगाव रे.स्टे. आहे व नांदेड–मुखेड–उमरी–धर्माबाद रोडवर बस स्टॉप आहे.","contacts":[{"name":"अध्यक्ष / संपर्क प्रमुख","phone":"9404641161"},{"name":"सप्ताह नियोजन समिती","phone":"9420257461"},{"name":"अन्नदान व सेवा संपर्क","phone":"7350436351"}],"organizer":"समस्त गावकरी मंडळी, शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.","countdownIso":"2026-12-14T08:00:00+05:30","kathaTitle":"श्रीमद भागवत कथा ज्ञानयज्ञ","phones":"गोविंद पा. कदम - 9404641161, 9420257461, 7350436351","qrUrl":"","saptahTitle":"व अखंड हरिनाम सप्ताह","upiId":"","views":110,"yearTrad":"वर्ष ५७ वे","yearTradSub":"मागील चालत आलेल्या परंपरेचे","yearVardh":"वर्धपन वर्ष २ रे","yearVardhSub":"वर्ष दुसरे","_updatedAt":1797934448197,"_rev":1,"pinHash":"c6e4154d"}};
 </script>
 
   <!-- MAIN APPLICATION SCRIPT -->
   <script id="app-main-script">
-(() => {
+(function() {
   'use strict';
 
-  const BOOT = window.__APP_BOOT__ || {};
+  var BOOT = window.__APP_BOOT__ || {};
+
+  function $(id) { return document.getElementById(id); }
+  function setText(id, val) { var el = $(id); if (el) el.textContent = val == null ? '' : String(val); }
+  function setHtml(id, val) { var el = $(id); if (el) el.innerHTML = val == null ? '' : String(val); }
+
+  function safeLSGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeLSSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   function _xe(str, key) {
-    let out = '';
-    for (let i = 0; i < str.length; i++) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
       out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
     }
     return btoa(out);
   }
   function _xd(b64, key) {
     try {
-      const raw = atob(b64);
-      let out = '';
-      for (let i = 0; i < raw.length; i++) {
+      var raw = atob(b64);
+      var out = '';
+      for (var i = 0; i < raw.length; i++) {
         out += String.fromCharCode(raw.charCodeAt(i) ^ key.charCodeAt(i % key.length));
       }
       return out;
@@ -577,16 +608,16 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
   }
   function _fromCodes(arr) { return Array.isArray(arr) ? String.fromCharCode.apply(null, arr) : ''; }
 
-  const __MD = null;
+  var __MD = null;
 
-  const CA_PREFIX = _fromCodes([104,116,116,112,115,58,47,47,97,112,105,46,99,108,111,117,100,105,110,97,114,121,46,99,111,109,47,118,49,95,49,47]);
-  const MAP_PREFIX = _fromCodes([104,116,116,112,115,58,47,47,109,97,112,115,46,103,111,111,103,108,101,46,99,111,109,47,63,113,61]);
+  var CA_PREFIX = _fromCodes([104,116,116,112,115,58,47,47,97,112,105,46,99,108,111,117,100,105,110,97,114,121,46,99,111,109,47,118,49,95,49,47]);
+  var MAP_PREFIX = _fromCodes([104,116,116,112,115,58,47,47,109,97,112,115,46,103,111,111,103,108,101,46,99,111,109,47,63,113,61]);
 
   function resolveEndpoints() {
-    const k = String(BOOT.encKey || '');
-    const fb = (BOOT.encFb && k) ? _xd(BOOT.encFb, k) : (__MD ? _fromCodes(__MD.fb) : '');
-    const cn = (BOOT.encCn && k) ? _xd(BOOT.encCn, k) : (__MD ? _fromCodes(__MD.cn) : '');
-    const pr = (BOOT.encPr && k) ? _xd(BOOT.encPr, k) : (__MD ? _fromCodes(__MD.pr) : '');
+    var k = String(BOOT.encKey || '');
+    var fb = (BOOT.encFb && k) ? _xd(BOOT.encFb, k) : (__MD ? _fromCodes(__MD.fb) : '');
+    var cn = (BOOT.encCn && k) ? _xd(BOOT.encCn, k) : (__MD ? _fromCodes(__MD.cn) : '');
+    var pr = (BOOT.encPr && k) ? _xd(BOOT.encPr, k) : (__MD ? _fromCodes(__MD.pr) : '');
     return {
       fb: fb.trim().replace(/\/+$/, ''),
       cn: cn.trim(),
@@ -596,14 +627,14 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
     };
   }
 
-  const EP = resolveEndpoints();
-  const STORE_KEY = 'hs_saptah_v6_' + EP.siteId;
-  const PIN_STORE = 'hs_pin_v6_' + EP.siteId;
+  var EP = resolveEndpoints();
+  var STORE_KEY = 'hs_saptah_v7_' + EP.siteId;
+  var PIN_STORE = 'hs_pin_v7_' + EP.siteId;
 
   function _hashPin(pin, sid) {
-    const s = 'savali:' + String(sid || EP.siteId) + ':' + String(pin || '');
-    let h = 2166136261;
-    for (let i = 0; i < s.length; i++) {
+    var s = 'savali:' + String(sid || EP.siteId) + ':' + String(pin || '');
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
       h ^= s.charCodeAt(i);
       h = Math.imul(h, 16777619);
     }
@@ -615,16 +646,15 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function mrNum(n) {
-    const d = ['०','१','२','३','४','५','६','७','८','९'];
-    return String(n).replace(/\d/g, (c) => d[c]);
+    var d = ['०','१','२','३','४','५','६','७','८','९'];
+    return String(n).replace(/\d/g, function(c) { return d[c]; });
   }
-  function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function dbUrl(id) { return EP.fb ? (EP.fb + '/saptahs/' + encodeURIComponent(id || EP.siteId) + '.json') : ''; }
   function tsUrl(id) { return EP.fb ? (EP.fb + '/saptahs/' + encodeURIComponent(id || EP.siteId) + '/_updatedAt.json') : ''; }
   function vwUrl(id) { return EP.fb ? (EP.fb + '/saptahs_views/' + encodeURIComponent(id || EP.siteId) + '.json') : ''; }
   function imgUpUrl() { return (EP.ca && EP.cn) ? (EP.ca + EP.cn + '/image/upload') : ''; }
   function autoUpUrl() { return (EP.ca && EP.cn) ? (EP.ca + EP.cn + '/auto/upload') : ''; }
+  function videoUpUrl() { return (EP.ca && EP.cn) ? (EP.ca + EP.cn + '/video/upload') : ''; }
 
   function svgUri(svg) { return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg); }
   function heroSvg() {
@@ -646,9 +676,9 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
       '<line x1="40" y1="18" x2="40" y2="27" stroke="#fff8eb" stroke-width="2.5"/></svg>';
   }
   function sampleGallery() {
-    const p1 = svgUri('<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="960" fill="#9a3412"/><circle cx="270" cy="360" r="140" fill="#fde68a" opacity="0.2"/><text x="270" y="395" text-anchor="middle" fill="#fde68a" font-size="115">🚩</text><text x="270" y="610" text-anchor="middle" fill="#fff8eb" font-size="38" font-weight="800">काकडा आरती</text><text x="270" y="665" text-anchor="middle" fill="#fde68a" font-size="34" font-weight="700">व दिंडी सोहळा</text></svg>');
-    const p2 = svgUri('<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="960" fill="#7c2d12"/><circle cx="270" cy="360" r="140" fill="#fef08a" opacity="0.2"/><text x="270" y="395" text-anchor="middle" fill="#fef08a" font-size="115">📖</text><text x="270" y="610" text-anchor="middle" fill="#fff8eb" font-size="38" font-weight="800">ग्रंथराज ज्ञानेश्वरी</text><text x="270" y="665" text-anchor="middle" fill="#fde68a" font-size="34" font-weight="700">पारायण सोहळा</text></svg>');
-    const l1 = svgUri('<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#7c2d12"/><circle cx="480" cy="200" r="125" fill="#fde68a" opacity="0.2"/><text x="480" y="235" text-anchor="middle" fill="#fde68a" font-size="105">🪔</text><text x="480" y="375" text-anchor="middle" fill="#fff8eb" font-size="36" font-weight="800">अखंड हरिनाम सप्ताह मंडप व कीर्तन सोहळा</text><text x="480" y="425" text-anchor="middle" fill="#fde68a" font-size="25" font-weight="700">मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड</text></svg>');
+    var p1 = svgUri('<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="960" fill="#9a3412"/><circle cx="270" cy="360" r="140" fill="#fde68a" opacity="0.2"/><text x="270" y="395" text-anchor="middle" fill="#fde68a" font-size="115">🚩</text><text x="270" y="610" text-anchor="middle" fill="#fff8eb" font-size="38" font-weight="800">काकडा आरती</text><text x="270" y="665" text-anchor="middle" fill="#fde68a" font-size="34" font-weight="700">व दिंडी सोहळा</text></svg>');
+    var p2 = svgUri('<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="960" fill="#7c2d12"/><circle cx="270" cy="360" r="140" fill="#fef08a" opacity="0.2"/><text x="270" y="395" text-anchor="middle" fill="#fef08a" font-size="115">📖</text><text x="270" y="610" text-anchor="middle" fill="#fff8eb" font-size="38" font-weight="800">ग्रंथराज ज्ञानेश्वरी</text><text x="270" y="665" text-anchor="middle" fill="#fde68a" font-size="34" font-weight="700">पारायण सोहळा</text></svg>');
+    var l1 = svgUri('<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#7c2d12"/><circle cx="480" cy="200" r="125" fill="#fde68a" opacity="0.2"/><text x="480" y="235" text-anchor="middle" fill="#fde68a" font-size="105">🪔</text><text x="480" y="375" text-anchor="middle" fill="#fff8eb" font-size="36" font-weight="800">अखंड हरिनाम सप्ताह मंडप व कीर्तन सोहळा</text><text x="480" y="425" text-anchor="middle" fill="#fde68a" font-size="25" font-weight="700">मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड</text></svg>');
     return [
       { url: p1, caption: 'काकडा आरती व दिंडी सोहळा', aspect: '9:16' },
       { url: p2, caption: 'ग्रंथराज ज्ञानेश्वरी पारायण', aspect: '9:16' },
@@ -656,24 +686,30 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
     ];
   }
 
-  const DEFAULT_STATE = {
+  var DEFAULT_STATE = {
     meta: { realViews: 0 },
     config: {
       theme: 'bhagva',
-      showYear1: true,
-      year1Title: 'वर्ष ५७ वे',
-      year1Sub: 'परंपरागत वर्ष',
-      showYear2: true,
-      year2Title: 'वर्धपन वर्ष २ रे',
-      year2Sub: 'वर्ष दुसरे',
+      showBadge1: true,
+      badge1Title: 'वर्ष ५७ वे',
+      badge1Sub: 'परंपरागत वर्ष',
+      showBadge2: true,
+      badge2Title: 'वर्धपन वर्ष २ रे',
+      badge2Sub: 'वर्ष दुसरे',
       showLive: true,
       liveTitle: 'सप्ताह दर्शन लाईव्ह',
-      liveNote: 'गावाबाहेर राहणाऱ्या भाविकांसाठी रोजच्या कीर्तनाचे व काल्याचे थेट प्रक्षेपण',
+      liveNote: 'गावाबाहेर राहणाऱ्या भाविकांसाठी रोजच्या कीर्तनाचे व काल्याचे थेट प्रक्षेपण व व्हिडिओ दर्शन',
       liveUrl: '',
+      liveVideoUrl: '',
+      liveVideoAspect: 'auto',
+      liveVideoDetectedAspect: '16:9',
+      liveVideoCaption: '',
       showViewCounter: true,
-      footerCredit: 'डिजिटल रचना - सावली क्रियशन',
+      showFooter: true,
+      footerText: 'डिजिटल रचना - सावली क्रियशन',
       customAudioUrl: '',
       customAudioName: '',
+      countdownIso: '2026-12-14T08:00:00+05:30',
       mapQuery: 'Shelgaon Railway Station Umri Nanded Maharashtra'
     },
     deityLine: '।। श्री गणेश प्रसन्न ।। • ।। श्री महारुद्र हनुमान प्रसन्न ।। • ।। श्री शिव पार्वती प्रसन्न ।। • ।। श्री विठ्ठल रुक्मीणी प्रसन्न ।। • ।। श्री रामसिता प्रसन्न ।। • ।। श्री गोपालकृष्ण प्रसन्न ।। • ।। श्री दत्तात्रय प्रसन्न ।।',
@@ -683,7 +719,6 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
     village: 'मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.',
     startDate: 'मार्गशीर्ष शु. ५ शके १९४८\nदि. १४-१२-२०२६, सोमवार',
     endDate: 'मार्गशीर्ष शु. १२ शके १९४८\nदि. २१-१२-२०२६, सोमवार',
-    countdownIso: '2026-12-14T08:00:00+05:30',
     tickerText: 'दररोज रात्री ८ ते ११ ह.भ.प. यांचे हरिकीर्तन व नंतर हरिजागर भजन • दि. २० डिसेंबर रोजी सायं. ४ ते ६ भव्य दिंडी मिरवणूक सोहळा • दि. २१ डिसेंबर रोजी सकाळी ९ ते १२ काल्याचे कीर्तन व महाप्रसाद.',
     abhang: 'सुंदर ते ध्यान उभे विटेवरी । कर कटावरी ठेवोनिया ॥\nतुळसीहार गळा कासे पितांबर । आवडे निरंतर हेचि ध्यान ॥',
     invite: 'सर्व भाविक भक्तांना कळविण्यात आनंद होतो की, आमचे येथे श्री. पांडुरंग कृपे करून श्रीमद भागवत कथा ज्ञानयज्ञ व ग्रंथराज ज्ञानेश्वरी पारायण सोहळा आयोजित केला आहे. तरी सर्व पंचक्रोशीतील भाविक भक्तांनी जास्तीत जास्त संख्येने उपस्थित राहून या सर्व कार्यक्रमाचा अवश्य लाभ घ्यावा, ही आपणास नम्र विनंती प्रार्थना आहे. हेच आपणास निमंत्रण.... श्री. ह.भ.प. आदरणीय मंडळी...',
@@ -734,21 +769,26 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
     venueAddr: 'श्री. महारुद्र हनुमान मंदिर, श्री. रुक्मीणीपांडुरंग मंदिर, मौजे शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.',
     travelTip: 'शेलगाव हे गाव नांदेड–निजामाबाद रेल्वे लाईनवर शेलगाव रे.स्टे. आहे व नांदेड–मुखेड–उमरी–धर्माबाद रोडवर बस स्टॉप आहे.',
     contacts: [
-      { name: 'संपर्क प्रमुख १', phone: '9404641161' },
-      { name: 'संपर्क प्रमुख २', phone: '9420257461' },
-      { name: 'संपर्क प्रमुख ३', phone: '7350436351' }
+      { name: 'अध्यक्ष / संपर्क प्रमुख', phone: '9404641161' },
+      { name: 'उपाध्यक्ष / व्यवस्था प्रमुख', phone: '9420257461' },
+      { name: 'सप्ताह समिती संपर्क', phone: '7350436351' }
     ],
     organizer: 'समस्त गावकरी मंडळी, शेलगाव (रे.स्टे.), ता. उमरी, जि. नांदेड.'
   };
 
   function mergeState(base, inc) {
-    const out = JSON.parse(JSON.stringify(base));
+    var out = JSON.parse(JSON.stringify(base));
     if (!inc || typeof inc !== 'object') return out;
-    Object.keys(inc).forEach((k) => {
-      if (k === 'config' && inc.config && typeof inc.config === 'object') out.config = Object.assign({}, out.config, inc.config);
-      else if (k === 'meta' && inc.meta && typeof inc.meta === 'object') out.meta = Object.assign({}, out.meta, inc.meta);
-      else if (k === 'speaker' && inc.speaker && typeof inc.speaker === 'object') out.speaker = Object.assign({}, out.speaker, inc.speaker);
-      else if (inc[k] !== undefined) out[k] = inc[k];
+    Object.keys(inc).forEach(function(k) {
+      if (k === 'config' && inc.config && typeof inc.config === 'object') {
+        out.config = Object.assign({}, out.config, inc.config);
+      } else if (k === 'meta' && inc.meta && typeof inc.meta === 'object') {
+        out.meta = Object.assign({}, out.meta, inc.meta);
+      } else if (k === 'speaker' && inc.speaker && typeof inc.speaker === 'object') {
+        out.speaker = Object.assign({}, out.speaker, inc.speaker);
+      } else if (inc[k] !== undefined) {
+        out[k] = inc[k];
+      }
     });
     if (!Array.isArray(out.gallery) || !out.gallery.length) out.gallery = sampleGallery();
     if (!Array.isArray(out.contacts)) out.contacts = JSON.parse(JSON.stringify(DEFAULT_STATE.contacts));
@@ -756,28 +796,29 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
     return out;
   }
 
-  let state = mergeState(DEFAULT_STATE, BOOT.seedState || null);
-  let activeDayIdx = 0;
-  let showAllDays = false;
-  let activeAdminTab = 'main';
-  let activeAdminDay = 0;
-  let toastTimer = null;
-  let lastSyncedAt = Number(state._updatedAt) || 0;
-  let pollTimer = null;
-  let isSyncing = false;
+  var state = mergeState(DEFAULT_STATE, BOOT.seedState || null);
+  var activeDayIdx = 0;
+  var showAllDays = false;
+  var activeLiveTab = 'video';
+  var activeAdminTab = 'main';
+  var activeAdminDay = 0;
+  var toastTimer = null;
+  var lastSyncedAt = Number(state._updatedAt) || 0;
+  var pollTimer = null;
+  var isSyncing = false;
 
   /* =========================================================
      BACKGROUND MUSIC ENGINE (ON BY DEFAULT, AUTOPLAY-SAFE)
   ========================================================= */
-  let musicWanted = true;
-  let musicPlaying = false;
-  let audioCtx = null;
-  let tanpuraNodes = [];
-  let masterGain = null;
-  let unlockAttached = false;
+  var musicWanted = true;
+  var musicPlaying = false;
+  var audioCtx = null;
+  var tanpuraNodes = [];
+  var masterGain = null;
+  var unlockAttached = false;
 
   function updateMusicBtnUI() {
-    const btn = document.getElementById('musicBtn');
+    var btn = $('musicBtn');
     if (!btn) return;
     if (musicWanted) {
       btn.classList.add('is-on');
@@ -790,10 +831,10 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
 
   function stopTanpura() {
     try {
-      tanpuraNodes.forEach((n) => {
-        try { if (typeof n.stop === 'function') n.stop(); } catch (e) {}
-        try { if (typeof n.disconnect === 'function') n.disconnect(); } catch (e) {}
-      });
+      for (var i = 0; i < tanpuraNodes.length; i++) {
+        try { if (typeof tanpuraNodes[i].stop === 'function') tanpuraNodes[i].stop(); } catch (e) {}
+        try { if (typeof tanpuraNodes[i].disconnect === 'function') tanpuraNodes[i].disconnect(); } catch (e) {}
+      }
       tanpuraNodes = [];
       if (masterGain) {
         try { masterGain.disconnect(); } catch (e) {}
@@ -805,49 +846,56 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
   function stopMusicEngine() {
     musicPlaying = false;
     stopTanpura();
-    const bg = document.getElementById('bgAudio');
+    var bg = $('bgAudio');
     if (bg) {
       try { bg.pause(); } catch (e) {}
     }
     detachUnlockListeners();
   }
 
+  function pauseMusicForVideo() {
+    if (musicWanted || musicPlaying) {
+      musicWanted = false;
+      stopMusicEngine();
+      updateMusicBtnUI();
+    }
+  }
+
   function startTanpuraDrone() {
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
+      var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+        audioCtx.resume().catch(function() {});
       }
       if (audioCtx.state !== 'running') {
         attachUnlockListeners();
         return false;
       }
       stopTanpura();
-      const g = audioCtx.createGain();
+      var g = audioCtx.createGain();
       g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 1.2);
+      g.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.2);
       g.connect(audioCtx.destination);
       masterGain = g;
 
-      // Soft warm devotional Sa-Pa-Sa tanpura harmonics (C3, G3, C4)
-      const freqs = [
+      var freqs = [
         { f: 130.81, type: 'sine', vol: 0.45 },
         { f: 196.00, type: 'triangle', vol: 0.25 },
         { f: 261.63, type: 'sine', vol: 0.30 }
       ];
-      freqs.forEach((cfg) => {
-        const osc = audioCtx.createOscillator();
-        const og = audioCtx.createGain();
-        osc.type = cfg.type;
-        osc.frequency.value = cfg.f;
-        og.gain.value = cfg.vol;
+      for (var i = 0; i < freqs.length; i++) {
+        var osc = audioCtx.createOscillator();
+        var og = audioCtx.createGain();
+        osc.type = freqs[i].type;
+        osc.frequency.value = freqs[i].f;
+        og.gain.value = freqs[i].vol;
         osc.connect(og);
         og.connect(g);
         osc.start();
         tanpuraNodes.push(osc, og);
-      });
+      }
       musicPlaying = true;
       return true;
     } catch (e) {
@@ -857,19 +905,19 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
 
   function startMusicEngine() {
     if (!musicWanted) return;
-    const customUrl = (state.config && state.config.customAudioUrl) ? String(state.config.customAudioUrl).trim() : '';
-    const bg = document.getElementById('bgAudio');
+    var customUrl = (state.config && state.config.customAudioUrl) ? String(state.config.customAudioUrl).trim() : '';
+    var bg = $('bgAudio');
     if (customUrl && bg) {
       stopTanpura();
       try {
         if (bg.getAttribute('src') !== customUrl) bg.src = customUrl;
         bg.volume = 0.65;
-        const p = bg.play();
+        var p = bg.play();
         if (p && typeof p.then === 'function') {
-          p.then(() => {
+          p.then(function() {
             musicPlaying = true;
             detachUnlockListeners();
-          }).catch(() => {
+          }).catch(function() {
             musicPlaying = false;
             attachUnlockListeners();
           });
@@ -881,61 +929,61 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
       }
     } else {
       if (bg) { try { bg.pause(); } catch (e) {} }
-      const ok = startTanpuraDrone();
+      var ok = startTanpuraDrone();
       if (ok) detachUnlockListeners();
     }
   }
 
   function onFirstUserGesture(ev) {
-    // If user clicked directly on #musicBtn, let the button handler toggle it OFF cleanly!
-    if (ev && ev.target && ev.target.closest && ev.target.closest('#musicBtn')) {
+    try {
+      if (ev && ev.target && ev.target.closest && ev.target.closest('#musicBtn')) {
+        detachUnlockListeners();
+        return;
+      }
+      if (!musicWanted) {
+        detachUnlockListeners();
+        return;
+      }
       detachUnlockListeners();
-      return;
-    }
-    if (!musicWanted) {
-      detachUnlockListeners();
-      return;
-    }
-    detachUnlockListeners();
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().then(() => {
-        if (musicWanted) startMusicEngine();
-      }).catch(() => {});
-    } else {
-      startMusicEngine();
-    }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().then(function() {
+          if (musicWanted) startMusicEngine();
+        }).catch(function() {});
+      } else {
+        startMusicEngine();
+      }
+    } catch (e) {}
   }
 
   function attachUnlockListeners() {
     if (unlockAttached) return;
     unlockAttached = true;
-    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(evt) {
       document.addEventListener(evt, onFirstUserGesture, { capture: true, passive: true });
     });
   }
   function detachUnlockListeners() {
     if (!unlockAttached) return;
     unlockAttached = false;
-    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(evt) {
       document.removeEventListener(evt, onFirstUserGesture, { capture: true });
     });
   }
 
   function showToast(msg) {
     try {
-      const t = document.getElementById('toastBanner');
+      var t = $('toast');
       if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2800);
     } catch (e) {}
   }
   function setSyncPill(mode, txt) {
     try {
-      const idEl = document.getElementById('adminSiteIdLbl');
-      const pEl = document.getElementById('adminSyncPill');
-      if (idEl) idEl.textContent = 'Site ID: ' + EP.siteId;
+      setText('adminSiteIdLbl', 'Site ID: ' + EP.siteId);
+      var pEl = $('adminSyncPill');
       if (!pEl) return;
       pEl.classList.remove('syncing', 'offline');
       if (mode === 'syncing') pEl.classList.add('syncing');
@@ -945,7 +993,7 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
   }
   function copyText(txt, okMsg) {
     try {
-      const ta = document.createElement('textarea');
+      var ta = document.createElement('textarea');
       ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
       document.execCommand('copy');
@@ -956,23 +1004,24 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
 
   function initPetals() {
     try {
-      const box = document.getElementById('petalsLayer');
+      var box = $('petalLayer');
       if (!box) return;
-      const cols = ['#f59e0b', '#fb923c', '#ea580c', '#fbbf24', '#e11d48'];
-      let h = '';
-      for (let i = 0; i < 10; i++) {
-        h += '<span class="petal" style="left:' + (i * 10 + 2) + '%;background:' + cols[i % cols.length] + ';animation-duration:' + (11 + (i % 4) * 2) + 's;animation-delay:-' + (i * 1.4) + 's;"></span>';
+      var cols = ['#f59e0b', '#fb923c', '#ea580c', '#fbbf24', '#e11d48'];
+      var h = [];
+      for (var i = 0; i < 10; i++) {
+        h.push('<span class="petal" style="left:' + (i * 10 + 2) + '%;background:' + cols[i % cols.length] + ';animation-duration:' + (11 + (i % 4) * 2) + 's;animation-delay:-' + (i * 1.4) + 's;"></span>');
       }
-      box.innerHTML = h;
+      box.innerHTML = h.join('');
     } catch (e) {}
   }
 
   function updateCountdown() {
     try {
-      const box = document.getElementById('countdownBox');
+      var box = $('countdownBox');
       if (!box) return;
-      const t = new Date(state.countdownIso || '2026-12-14T08:00:00+05:30').getTime();
-      const diff = t - Date.now();
+      var iso = (state.config && state.config.countdownIso) || '2026-12-14T08:00:00+05:30';
+      var t = new Date(iso).getTime();
+      var diff = t - Date.now();
       if (isNaN(t) || diff <= 0) {
         box.innerHTML = '<div class="cd-grid">' +
           '<div class="cd-tile"><span class="cd-num">००</span><span class="cd-lbl">दिवस</span></div>' +
@@ -982,10 +1031,10 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
         '</div><div class="cd-done">🚩 सोहळा मंगलमय संपन्न • जय हरी माऊली</div>';
         return;
       }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
       box.innerHTML = '<div class="cd-grid">' +
         '<div class="cd-tile"><span class="cd-num">' + mrNum(d) + '</span><span class="cd-lbl">दिवस</span></div>' +
         '<div class="cd-tile"><span class="cd-num">' + mrNum(h) + '</span><span class="cd-lbl">तास</span></div>' +
@@ -1017,246 +1066,336 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
 
   function renderDays() {
     try {
-      const days = state.days || [];
-      document.getElementById('dayPills').innerHTML = days.map((d, i) =>
-        '<button type="button" class="day-btn' + (!showAllDays && activeDayIdx === i ? ' active' : '') + '" data-action="select-day" data-day="' + i + '">' + esc(d.label) + '</button>'
-      ).join('');
-      const tb = document.getElementById('toggleAllDaysBtn');
+      var days = state.days || [];
+      setHtml('dayPills', days.map(function(d, i) {
+        return '<button type="button" class="day-btn' + (!showAllDays && activeDayIdx === i ? ' active' : '') + '" data-action="select-day" data-idx="' + i + '">' + esc(d.label) + '</button>';
+      }).join(''));
+      var tb = $('toggleAllDaysBtn');
       if (tb) tb.textContent = showAllDays ? 'दिवसानुसार पहा' : 'सर्व ८ दिवस एकत्र पहा';
-      const list = showAllDays ? days : (days[activeDayIdx] ? [days[activeDayIdx]] : []);
-      document.getElementById('daysContainer').innerHTML = list.map(renderDayCard).join('');
+      var list = showAllDays ? days : (days[activeDayIdx] ? [days[activeDayIdx]] : []);
+      setHtml('daysContainer', list.map(renderDayCard).join(''));
     } catch (e) {}
   }
 
   function renderAnnadate() {
     try {
-      const days = state.days || [];
-      document.getElementById('morningAnnaList').innerHTML = days.map((d, i) =>
-        '<div class="anna-row"><span class="anna-num">' + mrNum(i + 1) + '</span><div style="flex:1;min-width:0;">' +
+      var days = state.days || [];
+      setHtml('morningAnnaList', days.map(function(d, i) {
+        return '<div class="anna-row"><span class="anna-num">' + mrNum(i + 1) + '</span><div style="flex:1;min-width:0;">' +
           '<div style="font-size:11.8px;font-weight:800;color:var(--p);">' + esc(d.label) + ' (' + esc(d.date) + ')</div>' +
           '<div style="font-size:13.5px;font-weight:700;"><strong>नाष्टा:</strong> ' + esc(d.nasta || '—') + '</div>' +
           '<div style="font-size:13.5px;font-weight:700;"><strong>दुपारी:</strong> ' + esc(d.dupari || '—') + '</div>' +
-        '</div></div>'
-      ).join('');
-      document.getElementById('eveningAnnaList').innerHTML = days.map((d, i) =>
-        '<div class="anna-row"><span class="anna-num">' + mrNum(i + 1) + '</span><div style="flex:1;min-width:0;">' +
+        '</div></div>';
+      }).join(''));
+      setHtml('eveningAnnaList', days.map(function(d, i) {
+        return '<div class="anna-row"><span class="anna-num">' + mrNum(i + 1) + '</span><div style="flex:1;min-width:0;">' +
           '<div style="font-size:11.8px;font-weight:800;color:var(--p);">' + esc(d.label) + ' (' + esc(d.date) + ')</div>' +
           '<div style="font-size:13.5px;font-weight:700;">' + esc(d.sayankali || 'सार्वजनिक महाप्रसाद / काल्याचा सोहळा') + '</div>' +
-        '</div></div>'
-      ).join('');
+        '</div></div>';
+      }).join(''));
     } catch (e) {}
   }
 
   function renderGallery() {
     try {
-      const gal = state.gallery || [];
-      document.getElementById('galleryGrid').innerHTML = gal.map((g, i) => {
-        const a = g.aspect || '9:16';
-        const oc = a === '16:9' ? 'ori-16-9' : (a === '1:1' ? 'ori-1-1' : 'ori-9-16');
+      var gal = state.gallery || [];
+      setHtml('galleryGrid', gal.map(function(g, i) {
+        var a = g.aspect || '9:16';
+        var oc = a === '16:9' ? 'ori-16-9' : (a === '1:1' ? 'ori-1-1' : 'ori-9-16');
         return '<div class="gal-card ' + oc + '" data-action="open-lightbox" data-idx="' + i + '">' +
           '<div class="gal-media"><img src="' + esc(g.url) + '" alt="' + esc(g.caption || 'फोटो') + '" loading="lazy" /></div>' +
           '<div class="gal-cap">' + esc(g.caption || '') + '</div>' +
         '</div>';
-      }).join('');
+      }).join(''));
     } catch (e) {}
   }
 
   function renderAll() {
     try {
-      const cfg = state.config || {};
+      var cfg = state.config || {};
       document.documentElement.setAttribute('data-theme', cfg.theme || 'bhagva');
-      document.getElementById('elDeityLine').textContent = state.deityLine || '';
-      document.getElementById('elOccasion').textContent = state.occasion || '';
+      setText('elDeityLine', state.deityLine || '');
+      setText('elOccasion', state.occasion || '');
 
-      // Conditional Dual Year Badges
-      const yrRow = document.getElementById('yearBadgesRow');
-      const s1 = cfg.showYear1 !== false;
-      const s2 = cfg.showYear2 !== false;
-      if (!s1 && !s2) {
-        yrRow.classList.add('hidden');
-        yrRow.innerHTML = '';
-      } else {
-        yrRow.classList.remove('hidden');
-        let yh = '';
-        if (s1) {
-          yh += '<div class="yr-badge"><strong>' + esc(cfg.year1Title || 'वर्ष ५७ वे') + '</strong>' + (cfg.year1Sub ? '<span>' + esc(cfg.year1Sub) + '</span>' : '') + '</div>';
-        }
-        if (s2) {
-          yh += '<div class="yr-badge"><strong>' + esc(cfg.year2Title || 'वर्धपन वर्ष २ रे') + '</strong>' + (cfg.year2Sub ? '<span>' + esc(cfg.year2Sub) + '</span>' : '') + '</div>';
-        }
-        yrRow.innerHTML = yh;
-      }
-
-      document.getElementById('heroVisual').innerHTML = state.heroPhoto ? '<img src="' + esc(state.heroPhoto) + '" alt="सप्ताह" />' : heroSvg();
-      document.getElementById('elMainTitle').textContent = state.mainTitle || '';
-      document.getElementById('elParayanSub').textContent = state.parayanSub || '';
-      document.getElementById('elVillage').textContent = '📍 ' + (state.village || '');
-      document.getElementById('elStartDate').innerHTML = esc(state.startDate || '').replace(/\n/g, '<br/>');
-      document.getElementById('elEndDate').innerHTML = esc(state.endDate || '').replace(/\n/g, '<br/>');
-      document.getElementById('tickerTrack').textContent = (state.tickerText || '') + '   •   ' + (state.tickerText || '');
-      document.getElementById('elAbhang').textContent = state.abhang || '';
-      document.getElementById('elInvite').textContent = state.invite || '';
-      document.getElementById('elSpecialHighlight').textContent = state.specialHighlight || '';
-
-      const fcEl = document.getElementById('footerCreditText');
-      const fcTxt = (cfg.footerCredit != null ? String(cfg.footerCredit) : 'डिजिटल रचना - सावली क्रियशन').trim();
-      if (fcEl) { fcEl.textContent = fcTxt; fcEl.classList.toggle('hidden', !fcTxt); }
-
-      const vp = document.getElementById('viewCountChip');
-      const vn = document.getElementById('viewCountNum');
-      if (vp && vn) {
-        vp.classList.toggle('hidden', cfg.showViewCounter === false);
-        vn.textContent = mrNum((state.meta && state.meta.realViews) || 0);
-      }
-
-      const liveSec = document.getElementById('liveSection');
-      if (cfg.showLive === false) {
-        liveSec.classList.add('hidden');
-      } else {
-        liveSec.classList.remove('hidden');
-        document.getElementById('elLiveTitle').textContent = cfg.liveTitle || 'सप्ताह दर्शन लाईव्ह';
-        document.getElementById('elLiveNote').textContent = cfg.liveNote || '';
-        const lUrl = String(cfg.liveUrl || '').trim();
-        const yt = lUrl.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-        const lv = document.getElementById('liveView');
-        if (yt && yt[1]) {
-          lv.innerHTML = '<div class="video-box"><iframe src="https://www.youtube.com/embed/' + yt[1] + '?rel=0" allowfullscreen></iframe></div>';
-        } else if (lUrl) {
-          lv.innerHTML = '<div class="video-box" style="flex-direction:column;gap:9px;padding:14px;text-align:center;color:#fff8eb;"><div style="font-size:28px;">📺</div><div style="font-weight:800;">थेट प्रक्षेपण लिंक उपलब्ध आहे</div><a class="btn-3d sm" target="_blank" rel="noopener" href="' + esc(lUrl) + '">YouTube वर लाईव्ह पहा</a></div>';
+      var yrRow = $('yearBadgesRow');
+      if (yrRow) {
+        var s1 = cfg.showBadge1 !== false;
+        var s2 = cfg.showBadge2 !== false;
+        if (!s1 && !s2) {
+          yrRow.classList.add('hidden');
+          yrRow.innerHTML = '';
         } else {
-          lv.innerHTML = '<div class="video-box"><div style="text-align:center;color:#fff8eb;padding:14px;"><div style="font-size:30px;margin-bottom:4px;">📺</div><div style="font-weight:800;font-size:15px;">लवकरच लाईव्ह प्रक्षेपण सुरू होईल</div></div></div>';
+          yrRow.classList.remove('hidden');
+          var yh = '';
+          if (s1) {
+            yh += '<div class="yr-badge"><strong>' + esc(cfg.badge1Title || 'वर्ष ५७ वे') + '</strong>' + (cfg.badge1Sub ? '<span>' + esc(cfg.badge1Sub) + '</span>' : '') + '</div>';
+          }
+          if (s2) {
+            yh += '<div class="yr-badge"><strong>' + esc(cfg.badge2Title || 'वर्धपन वर्ष २ रे') + '</strong>' + (cfg.badge2Sub ? '<span>' + esc(cfg.badge2Sub) + '</span>' : '') + '</div>';
+          }
+          yrRow.innerHTML = yh;
         }
       }
 
-      document.getElementById('saintsList').innerHTML = (state.saints || []).map((s) =>
-        '<div class="saint-tile"><div class="av-circ">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="' + esc(s.name) + '" />' : avSvg()) + '</div><div class="s-name">' + esc(s.name) + '</div><div class="s-place">' + esc(s.place) + '</div></div>'
-      ).join('');
+      setHtml('heroVisual', state.heroPhoto ? '<img src="' + esc(state.heroPhoto) + '" alt="सप्ताह" />' : heroSvg());
+      setText('elMainTitle', state.mainTitle || '');
+      setText('elParayanSub', state.parayanSub || '');
+      setText('elVillage', '📍 ' + (state.village || ''));
+      setHtml('elStartDate', esc(state.startDate || '').replace(/\n/g, '<br/>'));
+      setHtml('elEndDate', esc(state.endDate || '').replace(/\n/g, '<br/>'));
+      setText('tickerTrack', (state.tickerText || '') + '   •   ' + (state.tickerText || ''));
+      setText('elAbhang', state.abhang || '');
+      setText('elInvite', state.invite || '');
+      setText('elSpecialHighlight', state.specialHighlight || '');
 
-      const sp = state.speaker || {};
-      document.getElementById('speakerView').innerHTML =
+      var fBox = $('footerBox');
+      var fTxt = (cfg.footerText != null ? String(cfg.footerText) : 'डिजिटल रचना - सावली क्रियशन').trim();
+      setText('footerCreditText', fTxt);
+      if (fBox) fBox.classList.toggle('hidden', cfg.showFooter === false || !fTxt);
+
+      var vp = $('viewCountChip');
+      if (vp) vp.classList.toggle('hidden', cfg.showViewCounter === false);
+      setText('viewCountNum', mrNum((state.meta && state.meta.realViews) || 0));
+
+      var liveSec = $('liveSection');
+      if (liveSec) {
+        if (cfg.showLive === false) {
+          liveSec.classList.add('hidden');
+        } else {
+          liveSec.classList.remove('hidden');
+          setText('elLiveTitle', cfg.liveTitle || 'सप्ताह दर्शन लाईव्ह');
+          setText('elLiveNote', cfg.liveNote || '');
+          var lUrl = String(cfg.liveUrl || '').trim();
+          var vUrl = String(cfg.liveVideoUrl || '').trim();
+          var lv = $('liveView');
+          if (lv) {
+            if (!vUrl && !lUrl) {
+              lv.innerHTML = '<div class="video-box"><div style="text-align:center;color:#fff8eb;padding:14px;"><div style="font-size:30px;margin-bottom:4px;">🔴</div><div style="font-weight:800;font-size:15px;">लवकरच लाईव्ह प्रक्षेपण व व्हिडिओ दर्शन सुरू होईल</div></div></div>';
+            } else {
+              var hasBoth = !!(vUrl && lUrl);
+              var mode = hasBoth ? (activeLiveTab === 'youtube' ? 'youtube' : 'video') : (vUrl ? 'video' : 'youtube');
+              var asp = cfg.liveVideoAspect || 'auto';
+              if (asp !== '9:16' && asp !== '16:9') {
+                asp = mode === 'video' ? (cfg.liveVideoDetectedAspect === '9:16' ? '9:16' : '16:9') : (/\/shorts\//i.test(lUrl) ? '9:16' : '16:9');
+              }
+              var frameCls = asp === '9:16' ? 'live-frame-9-16' : 'live-frame-16-9';
+              var html = '';
+              if (hasBoth) {
+                html += '<div class="live-tabs">' +
+                  '<button type="button" class="live-tab-btn' + (mode === 'video' ? ' active' : '') + '" data-action="select-live-tab" data-idx="video">🎬 गॅलरी व्हिडिओ</button>' +
+                  '<button type="button" class="live-tab-btn' + (mode === 'youtube' ? ' active' : '') + '" data-action="select-live-tab" data-idx="youtube">📺 यूट्यूब लाईव्ह</button>' +
+                '</div>';
+              }
+              if (mode === 'video' && vUrl) {
+                html += '<div class="' + frameCls + '"><video id="publicLiveVideo" src="' + esc(vUrl) + '" controls playsinline preload="metadata"></video></div>';
+              } else if (lUrl) {
+                var yt = lUrl.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+                if (yt && yt[1]) {
+                  html += '<div class="' + frameCls + '"><iframe src="https://www.youtube.com/embed/' + yt[1] + '?rel=0" allowfullscreen></iframe></div>';
+                } else {
+                  html += '<div class="video-box" style="flex-direction:column;gap:9px;padding:14px;text-align:center;color:#fff8eb;"><div style="font-size:28px;">📺</div><div style="font-weight:800;">थेट प्रक्षेपण लिंक उपलब्ध आहे</div><a class="btn-3d sm" target="_blank" rel="noopener" href="' + esc(lUrl) + '">YouTube वर लाईव्ह पहा</a></div>';
+                }
+              }
+              if (cfg.liveVideoCaption) html += '<div class="live-caption">' + esc(cfg.liveVideoCaption) + '</div>';
+              lv.innerHTML = html;
+              var pv = $('publicLiveVideo');
+              if (pv) pv.addEventListener('play', pauseMusicForVideo);
+            }
+          }
+        }
+      }
+
+      setHtml('saintsList', (state.saints || []).map(function(s) {
+        return '<div class="saint-tile"><div class="av-circ">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="' + esc(s.name) + '" />' : avSvg()) + '</div><div class="s-name">' + esc(s.name) + '</div><div class="s-place">' + esc(s.place) + '</div></div>';
+      }).join(''));
+
+      var sp = state.speaker || {};
+      setHtml('speakerView',
         '<div class="sp-card"><div class="sp-top"><div class="port-76">' + (sp.photo ? '<img src="' + esc(sp.photo) + '" alt="' + esc(sp.name) + '" />' : avSvg()) + '</div>' +
         '<div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:800;color:var(--p);">' + esc(sp.parampara || '') + '</div><div style="font-size:15.5px;font-weight:800;color:var(--pd);line-height:1.45;">' + esc(sp.name || '') + '</div></div></div>' +
-        '<div class="team-grid"><div class="team-tag"><strong>सिंथ वादक</strong>' + esc(sp.synth || '—') + '</div><div class="team-tag"><strong>तबला वादक</strong>' + esc(sp.tabla || '—') + '</div><div class="team-tag"><strong>ऑक्टोपॅड</strong>' + esc(sp.octopad || '—') + '</div><div class="team-tag"><strong>बँजो वादक</strong>' + esc(sp.banjo || '—') + '</div><div class="team-tag" style="grid-column:1/-1;"><strong>सहगायक</strong>' + esc(sp.singer || '—') + '</div></div></div>';
+        '<div class="team-grid"><div class="team-tag"><strong>सिंथ वादक</strong>' + esc(sp.synth || '—') + '</div><div class="team-tag"><strong>तबला वादक</strong>' + esc(sp.tabla || '—') + '</div><div class="team-tag"><strong>ऑक्टोपॅड</strong>' + esc(sp.octopad || '—') + '</div><div class="team-tag"><strong>बँजो वादक</strong>' + esc(sp.banjo || '—') + '</div><div class="team-tag" style="grid-column:1/-1;"><strong>सहगायक</strong>' + esc(sp.singer || '—') + '</div></div></div>'
+      );
 
-      document.getElementById('leadsView').innerHTML =
+      setHtml('leadsView',
         '<div><strong>ज्ञानेश्वरी व्यासपीठ प्रमुख :</strong> ' + esc(state.leadVyas || '') + '</div>' +
         '<div><strong>गाथा भजन व हरीपाठ प्रमुख :</strong> ' + esc(state.leadBhajan || '') + '</div>' +
-        (state.leadNote ? '<div style="margin-top:5px;"><span class="pill-tag">※ ' + esc(state.leadNote) + '</span></div>' : '');
+        (state.leadNote ? '<div style="margin-top:5px;"><span class="pill-tag">※ ' + esc(state.leadNote) + '</span></div>' : '')
+      );
 
-      document.getElementById('nityaList').innerHTML = (state.nityakram || []).map((n) =>
-        '<div class="nitya-row"><span class="nitya-tm">⏰ ' + esc(n.time) + '</span><span class="nitya-ac">' + esc(n.act) + '</span></div>'
-      ).join('');
+      setHtml('nityaList', (state.nityakram || []).map(function(n) {
+        return '<div class="nitya-row"><span class="nitya-tm">⏰ ' + esc(n.time) + '</span><span class="nitya-ac">' + esc(n.act) + '</span></div>';
+      }).join(''));
 
-      document.getElementById('gaynaView').textContent = state.gayna || '';
-      document.getElementById('mrudangView').textContent = state.mrudang || '';
-      document.getElementById('kalakaView').textContent = state.kalaka || '';
-      document.getElementById('mandalsView').innerHTML = '<div class="pill-tags">' + String(state.mandals || '').split(',').map((s) => s.trim()).filter(Boolean).map((m) => '<span class="pill-tag">' + esc(m) + '</span>').join('') + '</div>';
-      document.getElementById('sponsorsView').innerHTML = String(state.sponsors || '').split('\n').map((s) => s.trim()).filter(Boolean).map((s) => '<div class="callout" style="font-weight:800;color:var(--pd);">✨ ' + esc(s) + '</div>').join('');
+      setText('gaynaView', state.gayna || '');
+      setText('mrudangView', state.mrudang || '');
+      setText('kalakaView', state.kalaka || '');
+      setHtml('mandalsView', '<div class="pill-tags">' + String(state.mandals || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean).map(function(m) { return '<span class="pill-tag">' + esc(m) + '</span>'; }).join('') + '</div>');
+      setHtml('sponsorsView', String(state.sponsors || '').split('\n').map(function(s) { return s.trim(); }).filter(Boolean).map(function(s) { return '<div class="callout" style="font-weight:800;color:var(--pd);">✨ ' + esc(s) + '</div>'; }).join(''));
 
-      const mapHref = MAP_PREFIX + encodeURIComponent(cfg.mapQuery || 'Shelgaon Railway Station Umri Nanded Maharashtra');
-      const contacts = Array.isArray(state.contacts) ? state.contacts : [];
-      document.getElementById('venueView').innerHTML =
+      var mapHref = MAP_PREFIX + encodeURIComponent(cfg.mapQuery || 'Shelgaon Railway Station Umri Nanded Maharashtra');
+      var contacts = Array.isArray(state.contacts) ? state.contacts : [];
+      setHtml('venueView',
         '<div style="font-size:14.2px;font-weight:700;">' + esc(state.venueAddr || '') + '</div>' +
         '<a class="btn-3d dark btn-full" target="_blank" rel="noopener" href="' + mapHref + '">📍 गुगल मॅपवर ठिकाण पहा</a>' +
         (state.travelTip ? '<div class="travel-box">🚆 प्रवास टीप : ' + esc(state.travelTip) + '</div>' : '') +
         '<div style="display:flex;flex-direction:column;gap:8px;">' +
-          contacts.map((c) => {
-            const ph = String(c.phone || '').replace(/\D/g, '');
+          contacts.map(function(c) {
+            var ph = String(c.phone || '').replace(/\D/g, '');
             if (!ph) return '';
             return '<div class="contact-row"><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;color:var(--pd);">' + esc(c.name || 'संपर्क') + '</div><div style="font-size:13.5px;font-weight:700;color:var(--mu);">📞 ' + esc(ph) + '</div></div><a class="btn-3d wa sm" href="tel:' + ph + '">📞 कॉल</a></div>';
           }).join('') +
         '</div>' +
-        '<div class="callout" style="text-align:center;font-weight:800;color:var(--pd);">आयोजक व निमंत्रक : ' + esc(state.organizer || '') + '</div>';
+        '<div class="callout" style="text-align:center;font-weight:800;color:var(--pd);">आयोजक व निमंत्रक : ' + esc(state.organizer || '') + '</div>'
+      );
 
       renderDays();
       renderAnnadate();
       renderGallery();
       updateCountdown();
       updateMusicBtnUI();
-    } catch (e) { console.error(e); }
+    } catch (e) {}
   }
 
-  /* IMAGE & AUDIO SMART UPLOADERS */
+  /* IMAGE, AUDIO & VIDEO UPLOADERS */
   function compressImage(file, maxSide, quality) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const nw = img.naturalWidth || img.width || 600;
-          const nh = img.naturalHeight || img.height || 600;
-          const ratio = nw / nh;
-          const aspect = ratio > 1.18 ? '16:9' : (ratio < 0.85 ? '9:16' : '1:1');
-          let w = nw, h = nh;
-          if (w > maxSide || h > maxSide) {
-            if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
-            else { w = Math.round(w * (maxSide / h)); h = maxSide; }
-          }
-          const cv = document.createElement('canvas');
-          cv.width = w; cv.height = h;
-          cv.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve({ dataUrl: cv.toDataURL('image/jpeg', quality || 0.78), aspect: aspect });
+    return new Promise(function(resolve) {
+      try {
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          var img = new Image();
+          img.onload = function() {
+            var nw = img.naturalWidth || img.width || 600;
+            var nh = img.naturalHeight || img.height || 600;
+            var ratio = nw / nh;
+            var aspect = ratio > 1.18 ? '16:9' : (ratio < 0.85 ? '9:16' : '1:1');
+            var w = nw, h = nh;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+              else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+            }
+            var cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            cv.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve({ dataUrl: cv.toDataURL('image/jpeg', quality || 0.78), aspect: aspect });
+          };
+          img.onerror = function() { resolve({ dataUrl: ev.target.result, aspect: '1:1' }); };
+          img.src = ev.target.result;
         };
-        img.onerror = () => resolve({ dataUrl: ev.target.result, aspect: '1:1' });
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.onerror = function() { resolve({ dataUrl: '', aspect: '1:1' }); };
+        reader.readAsDataURL(file);
+      } catch (e) { resolve({ dataUrl: '', aspect: '1:1' }); }
     });
   }
 
-  async function uploadImageSmart(file, maxSide) {
-    const comp = await compressImage(file, maxSide || 1200, 0.78);
-    const up = imgUpUrl();
-    if (up && EP.pr) {
-      try {
-        const fd = new FormData();
-        fd.append('file', comp.dataUrl);
-        fd.append('upload_preset', EP.pr);
-        const r = await fetch(up, { method: 'POST', body: fd });
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.secure_url) return { url: j.secure_url, aspect: comp.aspect };
-        }
-      } catch (e) {}
-    }
-    return { url: comp.dataUrl, aspect: comp.aspect };
+  function uploadImageSmart(file, maxSide) {
+    return compressImage(file, maxSide || 1200, 0.78).then(function(comp) {
+      var up = imgUpUrl();
+      if (!up || !EP.pr || !comp.dataUrl) return { url: comp.dataUrl, aspect: comp.aspect };
+      var fd = new FormData();
+      fd.append('file', comp.dataUrl);
+      fd.append('upload_preset', EP.pr);
+      return fetch(up, { method: 'POST', body: fd }).then(function(r) {
+        return r.ok ? r.json() : null;
+      }).then(function(j) {
+        if (j && j.secure_url) return { url: j.secure_url, aspect: comp.aspect };
+        return { url: comp.dataUrl, aspect: comp.aspect };
+      }).catch(function() { return { url: comp.dataUrl, aspect: comp.aspect }; });
+    });
   }
 
-  async function uploadAudioSmart(file) {
-    const up = autoUpUrl();
-    if (up && EP.pr) {
+  function uploadAudioSmart(file) {
+    var up = autoUpUrl();
+    var fallback = function() {
+      if (file.size > 3 * 1024 * 1024) return Promise.resolve({ error: 'फाईल 3 MB पेक्षा मोठी आहे; इंटरनेट चालू असताना अपलोड करा.' });
+      return new Promise(function(resolve) {
+        var r = new FileReader();
+        r.onload = function(ev) { resolve({ url: ev.target.result, name: file.name || 'अभंग / संगीत' }); };
+        r.onerror = function() { resolve({ error: 'ऑडिओ वाचता आला नाही.' }); };
+        r.readAsDataURL(file);
+      });
+    };
+    if (!up || !EP.pr) return fallback();
+    var fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', EP.pr);
+    return fetch(up, { method: 'POST', body: fd }).then(function(r) {
+      return r.ok ? r.json() : null;
+    }).then(function(j) {
+      if (j && j.secure_url) return { url: j.secure_url, name: file.name || 'अभंग / संगीत' };
+      return fallback();
+    }).catch(fallback);
+  }
+
+  function detectVideoAspect(file) {
+    return new Promise(function(resolve) {
       try {
-        const fd = new FormData();
+        var objUrl = URL.createObjectURL(file);
+        var v = document.createElement('video');
+        v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+        var done = function(asp) {
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          resolve(asp);
+        };
+        v.onloadedmetadata = function() {
+          var w = v.videoWidth || 16, h = v.videoHeight || 9;
+          done(h > w * 1.05 ? '9:16' : '16:9');
+        };
+        v.onerror = function() { done('16:9'); };
+        v.src = objUrl;
+      } catch (e) { resolve('16:9'); }
+    });
+  }
+
+  function uploadVideoWithProgress(file, onProgress) {
+    return new Promise(function(resolve) {
+      var up = videoUpUrl();
+      var fallback = function() {
+        if (file.size <= 2 * 1024 * 1024) {
+          var r = new FileReader();
+          r.onload = function(ev) { resolve({ url: ev.target.result }); };
+          r.onerror = function() { resolve({ error: 'इंटरनेट तपासा किंवा लहान व्हिडिओ निवडा.' }); };
+          r.readAsDataURL(file);
+        } else {
+          resolve({ error: 'इंटरनेट तपासा किंवा लहान व्हिडिओ निवडा.' });
+        }
+      };
+      if (!up || !EP.pr) { fallback(); return; }
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', up, true);
+        xhr.upload.onprogress = function(ev) {
+          if (ev.lengthComputable && typeof onProgress === 'function') {
+            onProgress(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
+          }
+        };
+        xhr.onload = function() {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var j = JSON.parse(xhr.responseText);
+              if (j && j.secure_url) { resolve({ url: j.secure_url }); return; }
+            } catch (e) {}
+          }
+          fallback();
+        };
+        xhr.onerror = fallback;
+        var fd = new FormData();
         fd.append('file', file);
         fd.append('upload_preset', EP.pr);
-        const r = await fetch(up, { method: 'POST', body: fd });
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.secure_url) return { url: j.secure_url, name: file.name || 'अभंग / संगीत' };
-        }
-      } catch (e) {}
-    }
-    if (file.size > 3.5 * 1024 * 1024) {
-      return { error: 'फाईल 3.5 MB पेक्षा मोठी आहे; इंटरनेट चालू असताना अपलोड करा.' };
-    }
-    return new Promise((resolve) => {
-      const r = new FileReader();
-      r.onload = (ev) => resolve({ url: ev.target.result, name: file.name || 'अभंग / संगीत' });
-      r.onerror = () => resolve({ error: 'ऑडिओ वाचता आला नाही.' });
-      r.readAsDataURL(file);
+        xhr.send(fd);
+      } catch (e) { fallback(); }
     });
   }
 
   /* REAL-TIME CLOUD SYNC (4s POLLING + SSE + SEPARATE VIEWS PATH) */
-  function saveLocal() { try { sSet(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function saveLocal() { try { safeLSSet(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
   function loadLocal() {
     try {
-      const raw = sGet(STORE_KEY);
+      var raw = safeLSGet(STORE_KEY);
       if (!raw) return;
-      const p = JSON.parse(raw);
+      var p = JSON.parse(raw);
       if (p && typeof p === 'object') {
-        const seedTs = Number((BOOT.seedState && BOOT.seedState._updatedAt) || 0);
-        const locTs = Number(p._updatedAt || 0);
+        var seedTs = Number((BOOT.seedState && BOOT.seedState._updatedAt) || 0);
+        var locTs = Number(p._updatedAt || 0);
         if (locTs >= seedTs) {
           state = mergeState(state, p);
           lastSyncedAt = locTs;
@@ -1265,124 +1404,123 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
     } catch (e) {}
   }
   function isAdminOpen() {
-    const el = document.getElementById('adminOverlay');
+    var el = $('adminOverlay');
     return !!(el && el.classList.contains('open'));
   }
 
-  async function pullCloud(forceFull) {
-    const u = dbUrl();
-    if (!u || isSyncing) return false;
+  function pullCloud(forceFull) {
+    var u = dbUrl();
+    if (!u || isSyncing) return Promise.resolve(false);
     isSyncing = true;
-    try {
-      const bust = '?_t=' + Date.now();
-      if (!forceFull) {
-        const tr = await fetch(tsUrl() + bust, { cache: 'no-store' });
-        if (!tr.ok) { setSyncPill('offline', 'ऑफलाइन ⚠️'); return false; }
-        const rts = await tr.json();
+    var bust = '?_t=' + Date.now();
+    var checkPromise = forceFull ? Promise.resolve(true) : fetch(tsUrl() + bust, { cache: 'no-store' }).then(function(tr) {
+      if (!tr.ok) { setSyncPill('offline', 'ऑफलाइन ⚠️'); return false; }
+      return tr.json().then(function(rts) {
         setSyncPill('ok', 'कनेक्टेड ✅');
-        if (typeof rts !== 'number' || (lastSyncedAt > 0 && rts <= lastSyncedAt)) return true;
-      }
-      const r = await fetch(u + bust, { cache: 'no-store' });
-      if (!r.ok) { setSyncPill('offline', 'ऑफलाइन ⚠️ (' + r.status + ')'); return false; }
-      const d = await r.json();
-      setSyncPill('ok', 'कनेक्टेड ✅');
-      if (d && typeof d === 'object') {
-        const rts = Number(d._updatedAt || 0);
-        const lts = Number(state._updatedAt || 0);
-        if (forceFull || rts >= lts) {
-          const keepV = (state.meta && state.meta.realViews) || 0;
-          state = mergeState(DEFAULT_STATE, d);
-          if (!state.meta) state.meta = { realViews: keepV };
-          else if (keepV > (state.meta.realViews || 0)) state.meta.realViews = keepV;
-          lastSyncedAt = rts || Date.now();
-          saveLocal();
-          renderAll();
-        }
-      }
-      return true;
-    } catch (e) {
+        if (typeof rts !== 'number' || (lastSyncedAt > 0 && rts <= lastSyncedAt)) return 'skip';
+        return true;
+      });
+    });
+    return checkPromise.then(function(go) {
+      if (go === 'skip') return true;
+      if (!go) return false;
+      return fetch(u + bust, { cache: 'no-store' }).then(function(r) {
+        if (!r.ok) { setSyncPill('offline', 'ऑफलाइन ⚠️ (' + r.status + ')'); return false; }
+        return r.json().then(function(d) {
+          setSyncPill('ok', 'कनेक्टेड ✅');
+          if (d && typeof d === 'object') {
+            var rts = Number(d._updatedAt || 0);
+            var lts = Number(state._updatedAt || 0);
+            if (forceFull || rts >= lts) {
+              var keepV = (state.meta && state.meta.realViews) || 0;
+              state = mergeState(DEFAULT_STATE, d);
+              if (!state.meta) state.meta = { realViews: keepV };
+              else if (keepV > (state.meta.realViews || 0)) state.meta.realViews = keepV;
+              lastSyncedAt = rts || Date.now();
+              saveLocal();
+              renderAll();
+            }
+          }
+          return true;
+        });
+      });
+    }).catch(function() {
       setSyncPill('offline', 'ऑफलाइन ⚠️');
       return false;
-    } finally {
+    }).then(function(res) {
       isSyncing = false;
-    }
+      return res;
+    });
   }
 
-  async function refreshViews() {
-    const vu = vwUrl();
-    if (!vu) return;
-    try {
-      const r = await fetch(vu + '?_t=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) return;
-      const n = await r.json();
+  function refreshViews() {
+    var vu = vwUrl();
+    if (!vu) return Promise.resolve();
+    return fetch(vu + '?_t=' + Date.now(), { cache: 'no-store' }).then(function(r) {
+      return r.ok ? r.json() : null;
+    }).then(function(n) {
       if (typeof n === 'number' && !isNaN(n) && n >= 0) {
         if (!state.meta) state.meta = { realViews: 0 };
         state.meta.realViews = n;
-        const vn = document.getElementById('viewCountNum');
-        if (vn) vn.textContent = mrNum(n);
+        setText('viewCountNum', mrNum(n));
       }
-    } catch (e) {}
+    }).catch(function() {});
   }
 
-  async function trackVisit() {
-    const sk = 'hs_seen_' + EP.siteId;
-    let seen = false;
+  function trackVisit() {
+    var sk = 'hs_seen_' + EP.siteId;
+    var seen = false;
     try { seen = sessionStorage.getItem(sk) === '1'; } catch (e) {}
-    const vu = vwUrl();
-    if (seen) { await refreshViews(); return; }
+    if (seen) { refreshViews(); return; }
     try { sessionStorage.setItem(sk, '1'); } catch (e) {}
-    let cur = (state.meta && Number(state.meta.realViews)) || 0;
-    if (vu) {
-      try {
-        const r = await fetch(vu + '?_t=' + Date.now(), { cache: 'no-store' });
-        if (r.ok) { const n = await r.json(); if (typeof n === 'number' && n >= 0) cur = n; }
-      } catch (e) {}
-    }
-    const next = cur + 1;
-    if (!state.meta) state.meta = { realViews: 0 };
-    state.meta.realViews = next;
-    const vn = document.getElementById('viewCountNum');
-    if (vn) vn.textContent = mrNum(next);
-    if (vu) {
-      try { await fetch(vu, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next), cache: 'no-store' }); } catch (e) {}
-    }
+    var vu = vwUrl();
+    var getCur = vu ? fetch(vu + '?_t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }) : Promise.resolve(null);
+    getCur.then(function(n) {
+      var cur = (typeof n === 'number' && n >= 0) ? n : ((state.meta && Number(state.meta.realViews)) || 0);
+      var next = cur + 1;
+      if (!state.meta) state.meta = { realViews: 0 };
+      state.meta.realViews = next;
+      setText('viewCountNum', mrNum(next));
+      if (vu) {
+        fetch(vu, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next), cache: 'no-store' }).catch(function() {});
+      }
+    });
   }
 
   function startSync() {
     try {
-      const u = dbUrl();
+      var u = dbUrl();
       if (!u) return;
-      pullCloud(true).then(() => trackVisit());
+      pullCloud(true).then(function() { trackVisit(); });
       if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(() => {
+      pollTimer = setInterval(function() {
         if (document.hidden || isAdminOpen()) return;
         pullCloud(false);
         refreshViews();
       }, 4000);
-      document.addEventListener('visibilitychange', () => {
+      document.addEventListener('visibilitychange', function() {
         if (!document.hidden && !isAdminOpen()) { pullCloud(false); refreshViews(); }
       });
       try {
         if (typeof EventSource !== 'undefined') {
-          const es = new EventSource(u);
-          es.addEventListener('put', () => { if (!isAdminOpen()) pullCloud(false); });
-          es.addEventListener('patch', () => { if (!isAdminOpen()) pullCloud(false); });
+          var es = new EventSource(u);
+          es.addEventListener('put', function() { if (!isAdminOpen()) pullCloud(false); });
+          es.addEventListener('patch', function() { if (!isAdminOpen()) pullCloud(false); });
         }
       } catch (e) {}
     } catch (e) {}
   }
 
-  async function pushCloud() {
+  function pushCloud() {
     state._updatedAt = Date.now();
     state._rev = (Number(state._rev) || 0) + 1;
     saveLocal();
     renderAll();
-    const u = dbUrl();
-    if (!u) { setSyncPill('offline', 'ऑफलाइन ⚠️'); showToast('स्थानिकरीत्या सेव्ह झाले!'); return false; }
+    var u = dbUrl();
+    if (!u) { setSyncPill('offline', 'ऑफलाइन ⚠️'); showToast('स्थानिकरीत्या सेव्ह झाले!'); return Promise.resolve(false); }
     setSyncPill('syncing', 'सेव्ह होत आहे...');
     showToast('सर्व्हरवर सेव्ह होत आहे...');
-    try {
-      const r = await fetch(u, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state), cache: 'no-store' });
+    return fetch(u, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state), cache: 'no-store' }).then(function(r) {
       if (!r.ok) {
         setSyncPill('offline', 'त्रुटी ⚠️ (' + r.status + ')');
         showToast('सर्व्हर त्रुटी: ' + r.status);
@@ -1392,38 +1530,40 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
       setSyncPill('ok', 'कनेक्टेड ✅');
       showToast('सर्व्हरवर सेव्ह झाले ✅');
       return true;
-    } catch (e) {
+    }).catch(function() {
       setSyncPill('offline', 'ऑफलाइन ⚠️');
       showToast('लोकल सेव्ह झाले (इंटरनेट तपासा)');
       return false;
-    }
+    });
   }
 
   /* ADMIN PANEL */
-  const reqTaps = Number(BOOT.tapRequired) || (BOOT.isLockedClient ? 10 : 2);
-  let tapCount = 0, tapTimer = null;
+  var reqTaps = Number(BOOT.tapRequired) || (BOOT.isLockedClient ? 10 : 2);
+  var tapWindowMs = BOOT.isLockedClient ? 4500 : 2000;
+  var tapCount = 0;
+  var tapTimer = null;
 
   function verifyPin(v) {
-    const h = _hashPin(v, EP.siteId);
+    var h = _hashPin(v, EP.siteId);
     if (state.pinHash) return h === state.pinHash;
-    const saved = sGet(PIN_STORE);
+    var saved = safeLSGet(PIN_STORE);
     if (saved) return h === saved;
     if (BOOT.pinHash) return h === BOOT.pinHash;
     return v === '1234';
   }
   function openModal(id) {
-    const el = document.getElementById(id);
+    var el = $(id);
     if (el) el.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
   function closeModal(id) {
-    const el = document.getElementById(id);
+    var el = $(id);
     if (el) el.classList.remove('open');
     if (!document.querySelector('.modal-bg.open')) document.body.style.overflow = '';
   }
 
   function renderAdminTabs() {
-    const tabs = [
+    var tabs = [
       { id: 'main', l: 'मुख्य / लाईव्ह' },
       { id: 'saints', l: 'संत व कथा' },
       { id: 'days', l: 'दिवस १–८' },
@@ -1432,430 +1572,534 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
       { id: 'theme', l: 'थीम व मॅप' }
     ];
     tabs.push(BOOT.isLockedClient ? { id: 'password', l: 'पासवर्ड' } : { id: 'security', l: 'सुरक्षा व एक्सपोर्ट' });
-    document.getElementById('adminTabs').innerHTML = tabs.map((t) =>
-      '<button type="button" class="admin-tab' + (activeAdminTab === t.id ? ' active' : '') + '" data-action="admin-tab" data-tab="' + t.id + '">' + t.l + '</button>'
-    ).join('');
+    setHtml('adminTabs', tabs.map(function(t) {
+      return '<button type="button" class="admin-tab' + (activeAdminTab === t.id ? ' active' : '') + '" data-action="admin-tab" data-tab="' + t.id + '">' + t.l + '</button>';
+    }).join(''));
   }
 
   function renderAdminBody() {
-    const body = document.getElementById('adminBody');
-    const cfg = state.config || {};
-    if (activeAdminTab === 'main') {
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">🏅 वर्ष बॅजेस (दाखवा / लपवा / बदला)</div>' +
-          '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">पहिला वर्ष बॅज दाखवा</span><label class="sw-3d"><input type="checkbox" id="inShowYear1"' + (cfg.showYear1 !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
-          '<div class="row-2"><div class="field"><label>वर्ष १ मुख्य मजकूर</label><input id="inYear1Title" value="' + esc(cfg.year1Title || 'वर्ष ५७ वे') + '" /></div><div class="field"><label>वर्ष १ उप-मजकूर</label><input id="inYear1Sub" value="' + esc(cfg.year1Sub || 'परंपरागत वर्ष') + '" /></div></div>' +
-          '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">दुसरा वर्धपन बॅज दाखवा</span><label class="sw-3d"><input type="checkbox" id="inShowYear2"' + (cfg.showYear2 !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
-          '<div class="row-2"><div class="field"><label>वर्ष २ मुख्य मजकूर</label><input id="inYear2Title" value="' + esc(cfg.year2Title || 'वर्धपन वर्ष २ रे') + '" /></div><div class="field"><label>वर्ष २ उप-मजकूर</label><input id="inYear2Sub" value="' + esc(cfg.year2Sub || 'वर्ष दुसरे') + '" /></div></div>' +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">📺 सप्ताह दर्शन लाईव्ह व फूटर</div>' +
-          '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">सप्ताह दर्शन लाईव्ह दाखवा / लपवा</span><label class="sw-3d"><input type="checkbox" id="inShowLive"' + (cfg.showLive !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
-          '<div class="field"><label>लाईव्ह शीर्षक</label><input id="inLiveTitle" value="' + esc(cfg.liveTitle || '') + '" /></div>' +
-          '<div class="field"><label>लाईव्ह सूचना</label><input id="inLiveNote" value="' + esc(cfg.liveNote || '') + '" /></div>' +
-          '<div class="field"><label>YouTube Live लिंक</label><input id="inLiveUrl" value="' + esc(cfg.liveUrl || '') + '" placeholder="https://youtu.be/..." /></div>' +
-          '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">व्ह्यू काऊंटर दाखवा / लपवा</span><label class="sw-3d"><input type="checkbox" id="inShowViews"' + (cfg.showViewCounter !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
-          '<div class="field"><label>फूटर मजकूर (बदलता येणारा)</label><input id="inFooterCredit" value="' + esc(cfg.footerCredit != null ? cfg.footerCredit : 'डिजिटल रचना - सावली क्रियशन') + '" /></div>' +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">🎵 पार्श्वभूमी संगीत (बाय डिफॉल्ट चालू)</div>' +
-          '<div style="font-size:13px;font-weight:800;color:var(--pd);">' + (cfg.customAudioUrl ? ('सध्याचे संगीत: ' + esc(cfg.customAudioName || 'कस्टम संगीत') + ' ✅') : 'सध्याचे संगीत: डीफॉल्ट भक्तिमय तानपुरा') + '</div>' +
-          '<div id="admAudioStatus" style="font-size:12.5px;font-weight:700;color:var(--p);"></div>' +
-          '<label class="up-lbl">🎵 मोबाईलमधून अभंग / संगीत निवडा<input type="file" id="admAudioFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" /></label>' +
-          (cfg.customAudioUrl ? '<audio controls src="' + esc(cfg.customAudioUrl) + '" style="width:100%;height:38px;"></audio>' : '') +
-          '<div class="field"><label>किंवा थेट ऑडिओ URL</label><input id="inAudioUrl" value="' + esc(cfg.customAudioUrl || '') + '" /></div>' +
-          '<button type="button" class="btn-3d soft sm" data-action="clear-audio">संगीत काढा (डीफॉल्ट करा)</button>' +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">🖼️ मुख्य हेडर फोटो</div>' +
-          (state.heroPhoto ? '<img class="thumb-sm" src="' + esc(state.heroPhoto) + '" alt="Hero" />' : '') +
-          '<label class="up-lbl">📷 गॅलरीतून हेडर फोटो निवडा<input type="file" accept="image/*" id="inHeroFile" /></label>' +
-          '<button type="button" class="btn-3d soft sm" data-action="clear-hero">फोटो काढा</button>' +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">मुख्य शीर्षक, तारखा व सूचना</div>' +
-          '<div class="field"><label>निमित्त ओळ</label><textarea id="inOccasion">' + esc(state.occasion || '') + '</textarea></div>' +
-          '<div class="field"><label>मुख्य शीर्षक</label><input id="inMainTitle" value="' + esc(state.mainTitle || '') + '" /></div>' +
-          '<div class="field"><label>उप-शीर्षक</label><input id="inParayanSub" value="' + esc(state.parayanSub || '') + '" /></div>' +
-          '<div class="field"><label>गाव व तालुका</label><input id="inVillage" value="' + esc(state.village || '') + '" /></div>' +
-          '<div class="row-2"><div class="field"><label>आरंभ तारीख</label><textarea id="inStartDate">' + esc(state.startDate || '') + '</textarea></div><div class="field"><label>सांगता तारीख</label><textarea id="inEndDate">' + esc(state.endDate || '') + '</textarea></div></div>' +
-          '<div class="field"><label>काउंटडाऊन ISO तारीख</label><input id="inCountdownIso" value="' + esc(state.countdownIso || '') + '" /></div>' +
-          '<div class="field"><label>सरकणारी सूचना पट्टी</label><textarea id="inTickerText">' + esc(state.tickerText || '') + '</textarea></div>' +
-          '<div class="field"><label>अभंग</label><textarea id="inAbhang">' + esc(state.abhang || '') + '</textarea></div>' +
-          '<div class="field"><label>निमंत्रण मजकूर</label><textarea id="inInvite">' + esc(state.invite || '') + '</textarea></div>' +
-        '</div>';
-    } else if (activeAdminTab === 'saints') {
-      const sp = state.speaker || {};
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">कृपा आशीर्वाद संत</div>' +
-          (state.saints || []).map((s, i) => '<div class="adm-item"><div class="field"><label>संत ' + mrNum(i + 1) + ' नाव</label><input data-sn="' + i + '" value="' + esc(s.name) + '" /></div><div class="field"><label>ठिकाण</label><input data-sp="' + i + '" value="' + esc(s.place) + '" /></div></div>').join('') +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">कथा प्रवक्ते व साथसंगत</div>' +
-          (sp.photo ? '<img class="thumb-sm" src="' + esc(sp.photo) + '" alt="Sp" />' : '') +
-          '<label class="up-lbl">📷 प्रवक्त्यांचा फोटो निवडा<input type="file" accept="image/*" id="inSpeakerFile" /></label>' +
-          '<button type="button" class="btn-3d soft sm" data-action="clear-speaker">फोटो काढा</button>' +
-          '<div class="field"><label>परंपरा</label><input id="inSpParampara" value="' + esc(sp.parampara || '') + '" /></div>' +
-          '<div class="field"><label>प्रवक्ते नाव</label><input id="inSpName" value="' + esc(sp.name || '') + '" /></div>' +
-          '<div class="row-2"><div class="field"><label>सिंथ</label><input id="inSpSynth" value="' + esc(sp.synth || '') + '" /></div><div class="field"><label>तबला</label><input id="inSpTabla" value="' + esc(sp.tabla || '') + '" /></div><div class="field"><label>ऑक्टोपॅड</label><input id="inSpOcto" value="' + esc(sp.octopad || '') + '" /></div><div class="field"><label>बँजो</label><input id="inSpBanjo" value="' + esc(sp.banjo || '') + '" /></div></div>' +
-          '<div class="field"><label>सहगायक</label><input id="inSpSinger" value="' + esc(sp.singer || '') + '" /></div>' +
-          '<div class="field"><label>ज्ञानेश्वरी व्यासपीठ प्रमुख</label><input id="inLeadVyas" value="' + esc(state.leadVyas || '') + '" /></div>' +
-          '<div class="field"><label>गाथा भजन व हरीपाठ प्रमुख</label><input id="inLeadBhajan" value="' + esc(state.leadBhajan || '') + '" /></div>' +
-        '</div>';
-    } else if (activeAdminTab === 'days') {
-      const d = state.days[activeAdminDay] || state.days[0];
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">दिवस निवडा (१ ते ८)</div><div class="day-grid">' +
-          state.days.map((it, i) => '<button type="button" class="day-btn' + (activeAdminDay === i ? ' active' : '') + '" data-action="admin-day" data-idx="' + i + '">' + esc(it.label) + '</button>').join('') +
-        '</div></div>' +
-        '<div class="adm-sec"><div class="adm-title">' + esc(d.label) + ' माहिती व कीर्तनकार फोटो</div>' +
-          (d.photo ? '<img class="thumb-sm" src="' + esc(d.photo) + '" alt="K" />' : '') +
-          '<label class="up-lbl">📷 कीर्तनकाराचा फोटो निवडा<input type="file" accept="image/*" id="inDayPhotoFile" /></label>' +
-          '<button type="button" class="btn-3d soft sm" data-action="clear-day-photo">फोटो काढा</button>' +
-          '<div class="field"><label>तिथी</label><input id="inDayTithi" value="' + esc(d.tithi || '') + '" /></div>' +
-          '<div class="row-2"><div class="field"><label>तारीख</label><input id="inDayDate" value="' + esc(d.date || '') + '" /></div><div class="field"><label>वेळ</label><input id="inDayTime" value="' + esc(d.time || '') + '" /></div></div>' +
-          '<div class="field"><label>कीर्तनकार</label><input id="inDayKirtankar" value="' + esc(d.kirtankar || '') + '" /></div>' +
-          '<div class="field"><label>यजमान</label><input id="inDayYajman" value="' + esc(d.yajman || '') + '" /></div>' +
-          '<div class="field"><label>नाष्टा</label><textarea id="inDayNasta">' + esc(d.nasta || '') + '</textarea></div>' +
-          '<div class="field"><label>दुपारी पंगत</label><textarea id="inDayDupari">' + esc(d.dupari || '') + '</textarea></div>' +
-          '<div class="field"><label>सायंकाळी पंगत</label><textarea id="inDaySayankali">' + esc(d.sayankali || '') + '</textarea></div>' +
-          '<div class="field"><label>विशेष नोंद</label><textarea id="inDaySpecial">' + esc(d.special || '') + '</textarea></div>' +
-        '</div>';
-    } else if (activeAdminTab === 'gallery') {
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">नवीन फोटो जोडा (9:16 / 16:9 ऑटो)</div>' +
-          '<div class="field"><label>फोटो शीर्षक</label><input id="inGalCap" placeholder="उदा. कीर्तन सोहळा" /></div>' +
-          '<div class="field"><label>आकार</label><select id="inGalOri"><option value="auto">आपोआप ओळखा</option><option value="9:16">9:16 उभा</option><option value="16:9">16:9 आडवा</option><option value="1:1">1:1 चौकोनी</option></select></div>' +
-          '<label class="up-lbl">📷 गॅलरीतून फोटो निवडा<input type="file" accept="image/*" multiple id="inGalFiles" /></label>' +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">सध्याचे फोटो (' + mrNum((state.gallery || []).length) + ')</div>' +
-          (state.gallery || []).map((g, i) => {
-            const a = g.aspect || '9:16';
-            return '<div class="adm-item"><div style="display:flex;align-items:center;gap:10px;"><img class="thumb-sm" src="' + esc(g.url) + '" alt="G" />' +
-              '<div style="flex:1;display:flex;flex-direction:column;gap:6px;"><input data-gc="' + i + '" value="' + esc(g.caption || '') + '" />' +
-              '<select data-go="' + i + '"><option value="9:16"' + (a === '9:16' ? ' selected' : '') + '>9:16 उभा</option><option value="16:9"' + (a === '16:9' ? ' selected' : '') + '>16:9 आडवा</option><option value="1:1"' + (a === '1:1' ? ' selected' : '') + '>1:1 चौकोनी</option></select></div></div>' +
-              '<button type="button" class="btn-3d danger sm" data-action="del-gal" data-idx="' + i + '">फोटो काढा</button></div>';
-          }).join('') +
-        '</div>';
-    } else if (activeAdminTab === 'groups') {
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">विशेष कार्यक्रम व कलाकार यादी</div>' +
-          '<div class="field"><label>विशेष दिंडी / काला पट्टी</label><textarea id="inSpecialHighlight">' + esc(state.specialHighlight || '') + '</textarea></div>' +
-          '<div class="field"><label>गायनाचार्य</label><textarea id="inGayna">' + esc(state.gayna || '') + '</textarea></div>' +
-          '<div class="field"><label>मृदंगावादक</label><textarea id="inMrudang">' + esc(state.mrudang || '') + '</textarea></div>' +
-          '<div class="field"><label>काळका भजन</label><textarea id="inKalaka">' + esc(state.kalaka || '') + '</textarea></div>' +
-          '<div class="field"><label>भजनी मंडळी (स्वल्पविराम)</label><textarea id="inMandals">' + esc(state.mandals || '') + '</textarea></div>' +
-          '<div class="field"><label>सौजन्य (प्रत्येक ओळीवर एक)</label><textarea id="inSponsors">' + esc(state.sponsors || '') + '</textarea></div>' +
-        '</div>';
-    } else if (activeAdminTab === 'theme') {
-      const ths = [
-        { id: 'bhagva', n: 'भगवा दिव्य', c: '#d9530a' },
-        { id: 'suvarna', n: 'सुवर्ण माऊली', c: '#c67b00' },
-        { id: 'tulsi', n: 'तुळशी वृंदावन', c: '#246b45' },
-        { id: 'kamal', n: 'कमळ भक्ती', c: '#b83358' },
-        { id: 'chandani', n: 'चांदणी कीर्तन', c: '#255b8a' }
-      ];
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">५ भक्तिमय लाईट थीम्स</div><div class="th-grid">' +
-          ths.map((t) => '<button type="button" class="th-chip' + ((cfg.theme || 'bhagva') === t.id ? ' active' : '') + '" data-action="set-theme" data-idx="' + t.id + '"><span class="th-dot" style="background:' + t.c + ';"></span>' + t.n + '</button>').join('') +
-        '</div></div>' +
-        '<div class="adm-sec"><div class="adm-title">स्थळ, मॅप व आयोजक</div>' +
-          '<div class="field"><label>मंदिर / स्थळ पत्ता</label><textarea id="inVenueAddr">' + esc(state.venueAddr || '') + '</textarea></div>' +
-          '<div class="field"><label>प्रवास टीप</label><textarea id="inTravelTip">' + esc(state.travelTip || '') + '</textarea></div>' +
-          '<div class="field"><label>Google Map शोध शब्द</label><input id="inMapQuery" value="' + esc(cfg.mapQuery || '') + '" /></div>' +
-          '<div class="field"><label>आयोजक व निमंत्रक</label><input id="inOrganizer" value="' + esc(state.organizer || '') + '" /></div>' +
-        '</div>' +
-        '<div class="adm-sec"><div class="adm-title">📞 संपर्क यादी (नाव व मोबाईल नं.)</div>' +
-          (state.contacts || []).map((c, i) =>
-            '<div class="adm-item"><div class="row-2"><div class="field"><label>नाव / पद</label><input data-cn="' + i + '" value="' + esc(c.name || '') + '" /></div><div class="field"><label>मोबाईल नं.</label><input data-cp="' + i + '" inputmode="tel" value="' + esc(c.phone || '') + '" /></div></div>' +
-            '<button type="button" class="btn-3d danger sm" data-action="del-contact" data-idx="' + i + '">काढा</button></div>'
-          ).join('') +
-          '<button type="button" class="btn-3d soft sm btn-full" data-action="add-contact">+ नवीन संपर्क जोडा</button>' +
-        '</div>';
-    } else if (activeAdminTab === 'security') {
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">Demo PIN बदला</div>' +
-          '<div class="field"><label>नवीन Demo PIN (४–६ अंक)</label><input id="inNewDemoPin" inputmode="numeric" placeholder="उदा. 1234" /></div>' +
-          '<button type="button" class="btn-3d soft sm" data-action="save-pin">Demo PIN जतन करा</button>' +
-        '</div>' +
-        '<div class="adm-sec" style="background:#fff8eb;border-color:#d99a32;"><div class="adm-title">🔒 लॉक केलेली Client HTML तयार व डाउनलोड करा</div>' +
-          '<div class="field"><label>Client Site ID</label><input id="expSiteId" value="selgaon-2026" /></div>' +
-          '<div class="field"><label>Client PIN (४–६ अंक)</label><input id="expPin" inputmode="numeric" value="1234" /></div>' +
-          '<div class="tog-row"><span style="font-size:13px;font-weight:800;">व्ह्यू काऊंटर 0 पासून सुरू करा</span><label class="sw-3d"><input type="checkbox" id="expResetViews" checked /><span class="sl-3d"></span></label></div>' +
-          '<button type="button" class="btn-3d btn-full" data-action="export-client">लॉक केलेली Client HTML तयार व डाउनलोड करा</button>' +
-          '<div id="exportStatus" style="font-size:12.8px;font-weight:800;color:#166534;"></div>' +
-          '<div id="exportWrap" class="hidden" style="display:flex;flex-direction:column;gap:7px;">' +
-            '<textarea id="exportOutput" readonly style="width:100%;min-height:110px;font-size:11px;font-family:monospace;padding:8px;border-radius:9px;border:1px solid #d4b08a;"></textarea>' +
-            '<button type="button" class="btn-3d dark sm" data-action="copy-export">पूर्ण कोड कॉपी करा</button>' +
+    try {
+      var body = $('adminBody');
+      if (!body) return;
+      var cfg = state.config || {};
+      if (activeAdminTab === 'main') {
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">🏅 वर्ष बॅजेस (दाखवा / लपवा / बदला)</div>' +
+            '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">परंपरागत वर्ष बॅज दाखवा</span><label class="sw-3d"><input type="checkbox" id="inShowBadge1"' + (cfg.showBadge1 !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
+            '<div class="row-2"><div class="field"><label>बॅज १ शीर्षक</label><input id="inBadge1Title" value="' + esc(cfg.badge1Title || 'वर्ष ५७ वे') + '" /></div><div class="field"><label>बॅज १ उप-ओळ</label><input id="inBadge1Sub" value="' + esc(cfg.badge1Sub || 'परंपरागत वर्ष') + '" /></div></div>' +
+            '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">वर्धपन वर्ष बॅज दाखवा</span><label class="sw-3d"><input type="checkbox" id="inShowBadge2"' + (cfg.showBadge2 !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
+            '<div class="row-2"><div class="field"><label>बॅज २ शीर्षक</label><input id="inBadge2Title" value="' + esc(cfg.badge2Title || 'वर्धपन वर्ष २ रे') + '" /></div><div class="field"><label>बॅज २ उप-ओळ</label><input id="inBadge2Sub" value="' + esc(cfg.badge2Sub || 'वर्ष दुसरे') + '" /></div></div>' +
           '</div>' +
-        '</div>';
-    } else if (activeAdminTab === 'password') {
-      body.innerHTML =
-        '<div class="adm-sec"><div class="adm-title">नवीन पिन (PIN) बदला</div>' +
-          '<div class="field"><label>नवीन पिन (४–६ अंक)</label><input type="password" inputmode="numeric" id="inCliPin1" /></div>' +
-          '<div class="field"><label>पुन्हा टाका</label><input type="password" inputmode="numeric" id="inCliPin2" /></div>' +
-          '<button type="button" class="btn-3d btn-full" data-action="save-client-pin">पिन जतन करा</button>' +
-        '</div>';
-    }
+          '<div class="adm-sec"><div class="adm-title">📺 सप्ताह दर्शन लाईव्ह व व्हिडिओ</div>' +
+            '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">सप्ताह दर्शन लाईव्ह दाखवा / लपवा</span><label class="sw-3d"><input type="checkbox" id="inShowLive"' + (cfg.showLive !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
+            '<div class="field"><label>लाईव्ह शीर्षक</label><input id="inLiveTitle" value="' + esc(cfg.liveTitle || '') + '" /></div>' +
+            '<div class="field"><label>लाईव्ह सूचना</label><input id="inLiveNote" value="' + esc(cfg.liveNote || '') + '" /></div>' +
+            '<label class="up-lbl">🎬 गॅलरीतून व्हिडिओ निवडा (9:16 / 16:9)<input type="file" id="admLiveVideoFile" accept="video/*" /></label>' +
+            '<div id="admLiveVidDetect" style="font-size:12.5px;font-weight:800;color:#166534;">' + (cfg.liveVideoUrl ? ('आपोआप ओळखलेला आकार: ' + (cfg.liveVideoDetectedAspect === '9:16' ? 'उभा (9:16)' : 'आडवा (16:9)')) : '') + '</div>' +
+            '<div id="admLiveVidProgWrap" class="hidden" style="display:flex;flex-direction:column;gap:4px;"><div id="admLiveVidProgTxt" style="font-size:12.5px;font-weight:800;color:var(--p);"></div><div class="prog-wrap"><div class="prog-fill" id="admLiveVidProgFill"></div></div></div>' +
+            (cfg.liveVideoUrl ? ('<video controls playsinline src="' + esc(cfg.liveVideoUrl) + '" style="width:100%;max-height:220px;border-radius:12px;background:#000;"></video><button type="button" class="btn-3d danger sm" data-action="clear-live-video">व्हिडिओ काढा</button>') : '') +
+            '<div class="field"><label>व्हिडिओ साईज (आकार)</label><select id="inLiveVideoAspect">' +
+              '<option value="auto"' + ((cfg.liveVideoAspect || 'auto') === 'auto' ? ' selected' : '') + '>आपोआप (Auto)</option>' +
+              '<option value="9:16"' + (cfg.liveVideoAspect === '9:16' ? ' selected' : '') + '>उभा व्हिडिओ (9:16)</option>' +
+              '<option value="16:9"' + (cfg.liveVideoAspect === '16:9' ? ' selected' : '') + '>आडवा व्हिडिओ (16:9)</option>' +
+            '</select></div>' +
+            '<div class="field"><label>व्हिडिओ / लाईव्ह टीप (ऐच्छिक)</label><input id="inLiveVideoCaption" value="' + esc(cfg.liveVideoCaption || '') + '" placeholder="उदा. आजच्या कीर्तनाची झलक" /></div>' +
+            '<div class="field"><label>YouTube Live / Video / Shorts लिंक (ऐच्छिक)</label><input id="inLiveUrl" value="' + esc(cfg.liveUrl || '') + '" placeholder="https://youtu.be/..." /></div>' +
+            '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">व्ह्यू काऊंटर दाखवा / लपवा</span><label class="sw-3d"><input type="checkbox" id="inShowViews"' + (cfg.showViewCounter !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
+            '<div class="tog-row"><span style="font-size:13.2px;font-weight:800;">फूटर मजकूर दाखवा</span><label class="sw-3d"><input type="checkbox" id="inShowFooter"' + (cfg.showFooter !== false ? ' checked' : '') + ' /><span class="sl-3d"></span></label></div>' +
+            '<div class="field"><label>फूटर मजकूर (बदलता येणारा)</label><input id="inFooterText" value="' + esc(cfg.footerText != null ? cfg.footerText : 'डिजिटल रचना - सावली क्रियशन') + '" /></div>' +
+          '</div>' +
+          '<div class="adm-sec"><div class="adm-title">🎵 पार्श्वभूमी संगीत (बाय डिफॉल्ट चालू)</div>' +
+            '<div style="font-size:13px;font-weight:800;color:var(--pd);">' + (cfg.customAudioUrl ? ('सध्याचे संगीत: ' + esc(cfg.customAudioName || 'कस्टम संगीत') + ' ✅') : 'सध्याचे संगीत: डीफॉल्ट भक्तिमय तानपुरा') + '</div>' +
+            '<div id="admAudioStatus" style="font-size:12.5px;font-weight:700;color:var(--p);"></div>' +
+            '<label class="up-lbl">🎵 मोबाईलमधून अभंग / संगीत निवडा<input type="file" id="admAudioFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" /></label>' +
+            (cfg.customAudioUrl ? '<audio controls src="' + esc(cfg.customAudioUrl) + '" style="width:100%;height:38px;"></audio>' : '') +
+            '<div class="field"><label>किंवा थेट ऑडिओ URL</label><input id="inAudioUrl" value="' + esc(cfg.customAudioUrl || '') + '" /></div>' +
+            '<button type="button" class="btn-3d soft sm" data-action="clear-audio">संगीत काढा (डीफॉल्ट करा)</button>' +
+          '</div>' +
+          '<div class="adm-sec"><div class="adm-title">🖼️ मुख्य हेडर फोटो</div>' +
+            (state.heroPhoto ? '<img class="thumb-sm" src="' + esc(state.heroPhoto) + '" alt="Hero" />' : '') +
+            '<label class="up-lbl">📷 गॅलरीतून हेडर फोटो निवडा<input type="file" accept="image/*" id="inHeroFile" /></label>' +
+            '<button type="button" class="btn-3d soft sm" data-action="clear-hero">फोटो काढा</button>' +
+          '</div>' +
+          '<div class="adm-sec"><div class="adm-title">मुख्य शीर्षक, तारखा व सूचना</div>' +
+            '<div class="field"><label>निमित्त ओळ</label><textarea id="inOccasion">' + esc(state.occasion || '') + '</textarea></div>' +
+            '<div class="field"><label>मुख्य शीर्षक</label><input id="inMainTitle" value="' + esc(state.mainTitle || '') + '" /></div>' +
+            '<div class="field"><label>उप-शीर्षक</label><input id="inParayanSub" value="' + esc(state.parayanSub || '') + '" /></div>' +
+            '<div class="field"><label>गाव व तालुका</label><input id="inVillage" value="' + esc(state.village || '') + '" /></div>' +
+            '<div class="row-2"><div class="field"><label>आरंभ तारीख</label><textarea id="inStartDate">' + esc(state.startDate || '') + '</textarea></div><div class="field"><label>सांगता तारीख</label><textarea id="inEndDate">' + esc(state.endDate || '') + '</textarea></div></div>' +
+            '<div class="field"><label>काउंटडाऊन ISO तारीख</label><input id="inCountdownIso" value="' + esc(cfg.countdownIso || '') + '" /></div>' +
+            '<div class="field"><label>सरकणारी सूचना पट्टी</label><textarea id="inTickerText">' + esc(state.tickerText || '') + '</textarea></div>' +
+            '<div class="field"><label>अभंग</label><textarea id="inAbhang">' + esc(state.abhang || '') + '</textarea></div>' +
+            '<div class="field"><label>निमंत्रण मजकूर</label><textarea id="inInvite">' + esc(state.invite || '') + '</textarea></div>' +
+          '</div>';
+      } else if (activeAdminTab === 'saints') {
+        var sp = state.speaker || {};
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">कृपा आशीर्वाद संत</div>' +
+            (state.saints || []).map(function(s, i) {
+              return '<div class="adm-item"><div class="field"><label>संत ' + mrNum(i + 1) + ' नाव</label><input data-sn="' + i + '" value="' + esc(s.name) + '" /></div><div class="field"><label>ठिकाण</label><input data-sp="' + i + '" value="' + esc(s.place) + '" /></div></div>';
+            }).join('') +
+          '</div>' +
+          '<div class="adm-sec"><div class="adm-title">कथा प्रवक्ते व साथसंगत</div>' +
+            (sp.photo ? '<img class="thumb-sm" src="' + esc(sp.photo) + '" alt="Sp" />' : '') +
+            '<label class="up-lbl">📷 प्रवक्त्यांचा फोटो निवडा<input type="file" accept="image/*" id="inSpeakerFile" /></label>' +
+            '<button type="button" class="btn-3d soft sm" data-action="clear-speaker">फोटो काढा</button>' +
+            '<div class="field"><label>परंपरा</label><input id="inSpParampara" value="' + esc(sp.parampara || '') + '" /></div>' +
+            '<div class="field"><label>प्रवक्ते नाव</label><input id="inSpName" value="' + esc(sp.name || '') + '" /></div>' +
+            '<div class="row-2"><div class="field"><label>सिंथ</label><input id="inSpSynth" value="' + esc(sp.synth || '') + '" /></div><div class="field"><label>तबला</label><input id="inSpTabla" value="' + esc(sp.tabla || '') + '" /></div><div class="field"><label>ऑक्टोपॅड</label><input id="inSpOcto" value="' + esc(sp.octopad || '') + '" /></div><div class="field"><label>बँजो</label><input id="inSpBanjo" value="' + esc(sp.banjo || '') + '" /></div></div>' +
+            '<div class="field"><label>सहगायक</label><input id="inSpSinger" value="' + esc(sp.singer || '') + '" /></div>' +
+            '<div class="field"><label>ज्ञानेश्वरी व्यासपीठ प्रमुख</label><input id="inLeadVyas" value="' + esc(state.leadVyas || '') + '" /></div>' +
+            '<div class="field"><label>गाथा भजन व हरीपाठ प्रमुख</label><input id="inLeadBhajan" value="' + esc(state.leadBhajan || '') + '" /></div>' +
+          '</div>';
+      } else if (activeAdminTab === 'days') {
+        var d = state.days[activeAdminDay] || state.days[0];
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">दिवस निवडा (१ ते ८)</div><div class="day-grid">' +
+            state.days.map(function(it, i) {
+              return '<button type="button" class="day-btn' + (activeAdminDay === i ? ' active' : '') + '" data-action="admin-day" data-idx="' + i + '">' + esc(it.label) + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<div class="adm-sec"><div class="adm-title">' + esc(d.label) + ' माहिती व कीर्तनकार फोटो</div>' +
+            (d.photo ? '<img class="thumb-sm" src="' + esc(d.photo) + '" alt="K" />' : '') +
+            '<label class="up-lbl">📷 कीर्तनकाराचा फोटो निवडा<input type="file" accept="image/*" id="inDayPhotoFile" /></label>' +
+            '<button type="button" class="btn-3d soft sm" data-action="clear-day-photo">फोटो काढा</button>' +
+            '<div class="field"><label>तिथी</label><input id="inDayTithi" value="' + esc(d.tithi || '') + '" /></div>' +
+            '<div class="row-2"><div class="field"><label>तारीख</label><input id="inDayDate" value="' + esc(d.date || '') + '" /></div><div class="field"><label>वेळ</label><input id="inDayTime" value="' + esc(d.time || '') + '" /></div></div>' +
+            '<div class="field"><label>कीर्तनकार</label><input id="inDayKirtankar" value="' + esc(d.kirtankar || '') + '" /></div>' +
+            '<div class="field"><label>यजमान</label><input id="inDayYajman" value="' + esc(d.yajman || '') + '" /></div>' +
+            '<div class="field"><label>नाष्टा</label><textarea id="inDayNasta">' + esc(d.nasta || '') + '</textarea></div>' +
+            '<div class="field"><label>दुपारी पंगत</label><textarea id="inDayDupari">' + esc(d.dupari || '') + '</textarea></div>' +
+            '<div class="field"><label>सायंकाळी पंगत</label><textarea id="inDaySayankali">' + esc(d.sayankali || '') + '</textarea></div>' +
+            '<div class="field"><label>विशेष नोंद</label><textarea id="inDaySpecial">' + esc(d.special || '') + '</textarea></div>' +
+          '</div>';
+      } else if (activeAdminTab === 'gallery') {
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">नवीन फोटो जोडा (9:16 / 16:9 ऑटो)</div>' +
+            '<div class="field"><label>फोटो शीर्षक</label><input id="inGalCap" placeholder="उदा. कीर्तन सोहळा" /></div>' +
+            '<div class="field"><label>आकार</label><select id="inGalOri"><option value="auto">आपोआप ओळखा</option><option value="9:16">9:16 उभा</option><option value="16:9">16:9 आडवा</option><option value="1:1">1:1 चौकोनी</option></select></div>' +
+            '<label class="up-lbl">📷 गॅलरीतून फोटो निवडा<input type="file" accept="image/*" multiple id="inGalFiles" /></label>' +
+          '</div>' +
+          '<div class="adm-sec"><div class="adm-title">सध्याचे फोटो (' + mrNum((state.gallery || []).length) + ')</div>' +
+            (state.gallery || []).map(function(g, i) {
+              var a = g.aspect || '9:16';
+              return '<div class="adm-item"><div style="display:flex;align-items:center;gap:10px;"><img class="thumb-sm" src="' + esc(g.url) + '" alt="G" />' +
+                '<div style="flex:1;display:flex;flex-direction:column;gap:6px;"><input data-gc="' + i + '" value="' + esc(g.caption || '') + '" />' +
+                '<select data-go="' + i + '"><option value="9:16"' + (a === '9:16' ? ' selected' : '') + '>9:16 उभा</option><option value="16:9"' + (a === '16:9' ? ' selected' : '') + '>16:9 आडवा</option><option value="1:1"' + (a === '1:1' ? ' selected' : '') + '>1:1 चौकोनी</option></select></div></div>' +
+                '<button type="button" class="btn-3d danger sm" data-action="del-gal" data-idx="' + i + '">फोटो काढा</button></div>';
+            }).join('') +
+          '</div>';
+      } else if (activeAdminTab === 'groups') {
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">विशेष कार्यक्रम व कलाकार यादी</div>' +
+            '<div class="field"><label>विशेष दिंडी / काला पट्टी</label><textarea id="inSpecialHighlight">' + esc(state.specialHighlight || '') + '</textarea></div>' +
+            '<div class="field"><label>गायनाचार्य</label><textarea id="inGayna">' + esc(state.gayna || '') + '</textarea></div>' +
+            '<div class="field"><label>मृदंगावादक</label><textarea id="inMrudang">' + esc(state.mrudang || '') + '</textarea></div>' +
+            '<div class="field"><label>काळका भजन</label><textarea id="inKalaka">' + esc(state.kalaka || '') + '</textarea></div>' +
+            '<div class="field"><label>भजनी मंडळी (स्वल्पविराम)</label><textarea id="inMandals">' + esc(state.mandals || '') + '</textarea></div>' +
+            '<div class="field"><label>सौजन्य (प्रत्येक ओळीवर एक)</label><textarea id="inSponsors">' + esc(state.sponsors || '') + '</textarea></div>' +
+          '</div>';
+      } else if (activeAdminTab === 'theme') {
+        var ths = [
+          { id: 'bhagva', n: 'भगवा दिव्य', c: '#d9530a' },
+          { id: 'suvarna', n: 'सुवर्ण माऊली', c: '#c67b00' },
+          { id: 'tulsi', n: 'तुळशी वृंदावन', c: '#246b45' },
+          { id: 'kamal', n: 'कमळ भक्ती', c: '#b83358' },
+          { id: 'chandani', n: 'चांदणी कीर्तन', c: '#255b8a' }
+        ];
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">५ भक्तिमय लाईट थीम्स</div><div class="th-grid">' +
+            ths.map(function(t) {
+              return '<button type="button" class="th-chip' + ((cfg.theme || 'bhagva') === t.id ? ' active' : '') + '" data-action="set-theme" data-idx="' + t.id + '"><span class="th-dot" style="background:' + t.c + ';"></span>' + t.n + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<div class="adm-sec"><div class="adm-title">स्थळ, मॅप व आयोजक</div>' +
+            '<div class="field"><label>मंदिर / स्थळ पत्ता</label><textarea id="inVenueAddr">' + esc(state.venueAddr || '') + '</textarea></div>' +
+            '<div class="field"><label>प्रवास टीप</label><textarea id="inTravelTip">' + esc(state.travelTip || '') + '</textarea></div>' +
+            '<div class="field"><label>Google Map शोध शब्द</label><input id="inMapQuery" value="' + esc(cfg.mapQuery || '') + '" /></div>' +
+            '<div class="field"><label>आयोजक व निमंत्रक</label><input id="inOrganizer" value="' + esc(state.organizer || '') + '" /></div>' +
+          '</div>' +
+          '<div class="adm-sec"><div class="adm-title">📞 संपर्क यादी (नाव व मोबाईल नं.)</div>' +
+            (state.contacts || []).map(function(c, i) {
+              return '<div class="adm-item"><div class="row-2"><div class="field"><label>नाव / पद</label><input data-cn="' + i + '" value="' + esc(c.name || '') + '" /></div><div class="field"><label>मोबाईल नं.</label><input data-cp="' + i + '" inputmode="tel" value="' + esc(c.phone || '') + '" /></div></div>' +
+                '<button type="button" class="btn-3d danger sm" data-action="del-contact" data-idx="' + i + '">काढा</button></div>';
+            }).join('') +
+            '<button type="button" class="btn-3d soft sm btn-full" data-action="add-contact">+ नवीन संपर्क जोडा</button>' +
+          '</div>';
+      } else if (activeAdminTab === 'security') {
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">Demo PIN बदला</div>' +
+            '<div class="field"><label>नवीन Demo PIN (४–६ अंक)</label><input id="inNewDemoPin" inputmode="numeric" placeholder="उदा. 1234" /></div>' +
+            '<button type="button" class="btn-3d soft sm" data-action="save-pin">Demo PIN जतन करा</button>' +
+          '</div>' +
+          '<div class="adm-sec" style="background:#fff8eb;border-color:#d99a32;"><div class="adm-title">🔒 लॉक केलेली Client HTML तयार व डाउनलोड करा</div>' +
+            '<div class="field"><label>Client Site ID</label><input id="expSiteId" value="selgaon-2026" /></div>' +
+            '<div class="field"><label>Client PIN (४–६ अंक)</label><input id="expPin" inputmode="numeric" value="1234" /></div>' +
+            '<div class="tog-row"><span style="font-size:13px;font-weight:800;">व्ह्यू काऊंटर 0 पासून सुरू करा</span><label class="sw-3d"><input type="checkbox" id="expResetViews" checked /><span class="sl-3d"></span></label></div>' +
+            '<button type="button" class="btn-3d btn-full" data-action="export-client">लॉक केलेली Client HTML तयार व डाउनलोड करा</button>' +
+            '<div id="exportStatus" style="font-size:12.8px;font-weight:800;color:#166534;"></div>' +
+            '<div id="exportWrap" class="hidden" style="display:flex;flex-direction:column;gap:7px;">' +
+              '<textarea id="exportOutput" readonly style="width:100%;min-height:110px;font-size:11px;font-family:monospace;padding:8px;border-radius:9px;border:1px solid #d4b08a;"></textarea>' +
+              '<button type="button" class="btn-3d dark sm" data-action="copy-export">पूर्ण कोड कॉपी करा</button>' +
+            '</div>' +
+          '</div>';
+      } else if (activeAdminTab === 'password') {
+        body.innerHTML =
+          '<div class="adm-sec"><div class="adm-title">नवीन पिन (PIN) बदला</div>' +
+            '<div class="field"><label>नवीन पिन (४–६ अंक)</label><input type="password" inputmode="numeric" id="inCliPin1" /></div>' +
+            '<div class="field"><label>पुन्हा टाका</label><input type="password" inputmode="numeric" id="inCliPin2" /></div>' +
+            '<button type="button" class="btn-3d btn-full" data-action="save-client-pin">पिन जतन करा</button>' +
+          '</div>';
+      }
+    } catch (e) {}
   }
 
   function collectInputs() {
-    const cfg = state.config || {};
-    const gv = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : null; };
-    if (activeAdminTab === 'main') {
-      const sy1 = document.getElementById('inShowYear1'); if (sy1) cfg.showYear1 = sy1.checked;
-      const sy2 = document.getElementById('inShowYear2'); if (sy2) cfg.showYear2 = sy2.checked;
-      if (gv('inYear1Title') !== null) cfg.year1Title = gv('inYear1Title');
-      if (gv('inYear1Sub') !== null) cfg.year1Sub = gv('inYear1Sub');
-      if (gv('inYear2Title') !== null) cfg.year2Title = gv('inYear2Title');
-      if (gv('inYear2Sub') !== null) cfg.year2Sub = gv('inYear2Sub');
-      const sl = document.getElementById('inShowLive'); if (sl) cfg.showLive = sl.checked;
-      const sv = document.getElementById('inShowViews'); if (sv) cfg.showViewCounter = sv.checked;
-      if (gv('inFooterCredit') !== null) cfg.footerCredit = gv('inFooterCredit');
-      if (gv('inLiveTitle') !== null) cfg.liveTitle = gv('inLiveTitle') || 'सप्ताह दर्शन लाईव्ह';
-      if (gv('inLiveNote') !== null) cfg.liveNote = gv('inLiveNote');
-      if (gv('inLiveUrl') !== null) cfg.liveUrl = gv('inLiveUrl');
-      if (gv('inAudioUrl') !== null) cfg.customAudioUrl = gv('inAudioUrl');
-      state.config = cfg;
-      [['inOccasion','occasion'],['inMainTitle','mainTitle'],['inParayanSub','parayanSub'],['inVillage','village'],['inStartDate','startDate'],['inEndDate','endDate'],['inCountdownIso','countdownIso'],['inTickerText','tickerText'],['inAbhang','abhang'],['inInvite','invite']].forEach(([i, k]) => { const v = gv(i); if (v !== null) state[k] = v; });
-    } else if (activeAdminTab === 'saints') {
-      document.querySelectorAll('[data-sn]').forEach((e) => { const i = Number(e.getAttribute('data-sn')); if (state.saints[i]) state.saints[i].name = e.value.trim(); });
-      document.querySelectorAll('[data-sp]').forEach((e) => { const i = Number(e.getAttribute('data-sp')); if (state.saints[i]) state.saints[i].place = e.value.trim(); });
-      [['inSpParampara','parampara'],['inSpName','name'],['inSpSynth','synth'],['inSpTabla','tabla'],['inSpOcto','octopad'],['inSpBanjo','banjo'],['inSpSinger','singer']].forEach(([i, k]) => { const v = gv(i); if (v !== null) state.speaker[k] = v; });
-      if (gv('inLeadVyas') !== null) state.leadVyas = gv('inLeadVyas');
-      if (gv('inLeadBhajan') !== null) state.leadBhajan = gv('inLeadBhajan');
-    } else if (activeAdminTab === 'days') {
-      const d = state.days[activeAdminDay];
-      if (d) [['inDayTithi','tithi'],['inDayDate','date'],['inDayTime','time'],['inDayKirtankar','kirtankar'],['inDayYajman','yajman'],['inDayNasta','nasta'],['inDayDupari','dupari'],['inDaySayankali','sayankali'],['inDaySpecial','special']].forEach(([i, k]) => { const v = gv(i); if (v !== null) d[k] = v; });
-    } else if (activeAdminTab === 'gallery') {
-      document.querySelectorAll('[data-gc]').forEach((e) => { const i = Number(e.getAttribute('data-gc')); if (state.gallery[i]) state.gallery[i].caption = e.value.trim(); });
-      document.querySelectorAll('[data-go]').forEach((e) => { const i = Number(e.getAttribute('data-go')); if (state.gallery[i]) state.gallery[i].aspect = e.value; });
-    } else if (activeAdminTab === 'groups') {
-      [['inSpecialHighlight','specialHighlight'],['inGayna','gayna'],['inMrudang','mrudang'],['inKalaka','kalaka'],['inMandals','mandals'],['inSponsors','sponsors']].forEach(([i, k]) => { const v = gv(i); if (v !== null) state[k] = v; });
-    } else if (activeAdminTab === 'theme') {
-      [['inVenueAddr','venueAddr'],['inTravelTip','travelTip'],['inOrganizer','organizer']].forEach(([i, k]) => { const v = gv(i); if (v !== null) state[k] = v; });
-      if (gv('inMapQuery') !== null) state.config.mapQuery = gv('inMapQuery');
-      document.querySelectorAll('[data-cn]').forEach((e) => { const i = Number(e.getAttribute('data-cn')); if (state.contacts[i]) state.contacts[i].name = e.value.trim(); });
-      document.querySelectorAll('[data-cp]').forEach((e) => { const i = Number(e.getAttribute('data-cp')); if (state.contacts[i]) state.contacts[i].phone = e.value.trim(); });
-    }
+    try {
+      var cfg = state.config || {};
+      var gv = function(id) { var e = $(id); return e ? e.value.trim() : null; };
+      if (activeAdminTab === 'main') {
+        var sb1 = $('inShowBadge1'); if (sb1) cfg.showBadge1 = sb1.checked;
+        var sb2 = $('inShowBadge2'); if (sb2) cfg.showBadge2 = sb2.checked;
+        if (gv('inBadge1Title') !== null) cfg.badge1Title = gv('inBadge1Title');
+        if (gv('inBadge1Sub') !== null) cfg.badge1Sub = gv('inBadge1Sub');
+        if (gv('inBadge2Title') !== null) cfg.badge2Title = gv('inBadge2Title');
+        if (gv('inBadge2Sub') !== null) cfg.badge2Sub = gv('inBadge2Sub');
+        var sl = $('inShowLive'); if (sl) cfg.showLive = sl.checked;
+        var sv = $('inShowViews'); if (sv) cfg.showViewCounter = sv.checked;
+        var sf = $('inShowFooter'); if (sf) cfg.showFooter = sf.checked;
+        if (gv('inFooterText') !== null) cfg.footerText = gv('inFooterText');
+        if (gv('inLiveTitle') !== null) cfg.liveTitle = gv('inLiveTitle') || 'सप्ताह दर्शन लाईव्ह';
+        if (gv('inLiveNote') !== null) cfg.liveNote = gv('inLiveNote');
+        if (gv('inLiveUrl') !== null) cfg.liveUrl = gv('inLiveUrl');
+        if (gv('inLiveVideoAspect') !== null) cfg.liveVideoAspect = gv('inLiveVideoAspect');
+        if (gv('inLiveVideoCaption') !== null) cfg.liveVideoCaption = gv('inLiveVideoCaption');
+        if (gv('inAudioUrl') !== null) cfg.customAudioUrl = gv('inAudioUrl');
+        if (gv('inCountdownIso') !== null) cfg.countdownIso = gv('inCountdownIso');
+        state.config = cfg;
+        [['inOccasion','occasion'],['inMainTitle','mainTitle'],['inParayanSub','parayanSub'],['inVillage','village'],['inStartDate','startDate'],['inEndDate','endDate'],['inTickerText','tickerText'],['inAbhang','abhang'],['inInvite','invite']].forEach(function(pair) {
+          var v = gv(pair[0]); if (v !== null) state[pair[1]] = v;
+        });
+      } else if (activeAdminTab === 'saints') {
+        document.querySelectorAll('[data-sn]').forEach(function(e) { var i = Number(e.getAttribute('data-sn')); if (state.saints[i]) state.saints[i].name = e.value.trim(); });
+        document.querySelectorAll('[data-sp]').forEach(function(e) { var i = Number(e.getAttribute('data-sp')); if (state.saints[i]) state.saints[i].place = e.value.trim(); });
+        [['inSpParampara','parampara'],['inSpName','name'],['inSpSynth','synth'],['inSpTabla','tabla'],['inSpOcto','octopad'],['inSpBanjo','banjo'],['inSpSinger','singer']].forEach(function(pair) {
+          var v = gv(pair[0]); if (v !== null) state.speaker[pair[1]] = v;
+        });
+        if (gv('inLeadVyas') !== null) state.leadVyas = gv('inLeadVyas');
+        if (gv('inLeadBhajan') !== null) state.leadBhajan = gv('inLeadBhajan');
+      } else if (activeAdminTab === 'days') {
+        var d = state.days[activeAdminDay];
+        if (d) {
+          [['inDayTithi','tithi'],['inDayDate','date'],['inDayTime','time'],['inDayKirtankar','kirtankar'],['inDayYajman','yajman'],['inDayNasta','nasta'],['inDayDupari','dupari'],['inDaySayankali','sayankali'],['inDaySpecial','special']].forEach(function(pair) {
+            var v = gv(pair[0]); if (v !== null) d[pair[1]] = v;
+          });
+        }
+      } else if (activeAdminTab === 'gallery') {
+        document.querySelectorAll('[data-gc]').forEach(function(e) { var i = Number(e.getAttribute('data-gc')); if (state.gallery[i]) state.gallery[i].caption = e.value.trim(); });
+        document.querySelectorAll('[data-go]').forEach(function(e) { var i = Number(e.getAttribute('data-go')); if (state.gallery[i]) state.gallery[i].aspect = e.value; });
+      } else if (activeAdminTab === 'groups') {
+        [['inSpecialHighlight','specialHighlight'],['inGayna','gayna'],['inMrudang','mrudang'],['inKalaka','kalaka'],['inMandals','mandals'],['inSponsors','sponsors']].forEach(function(pair) {
+          var v = gv(pair[0]); if (v !== null) state[pair[1]] = v;
+        });
+      } else if (activeAdminTab === 'theme') {
+        [['inVenueAddr','venueAddr'],['inTravelTip','travelTip'],['inOrganizer','organizer']].forEach(function(pair) {
+          var v = gv(pair[0]); if (v !== null) state[pair[1]] = v;
+        });
+        if (gv('inMapQuery') !== null) state.config.mapQuery = gv('inMapQuery');
+        document.querySelectorAll('[data-cn]').forEach(function(e) { var i = Number(e.getAttribute('data-cn')); if (state.contacts[i]) state.contacts[i].name = e.value.trim(); });
+        document.querySelectorAll('[data-cp]').forEach(function(e) { var i = Number(e.getAttribute('data-cp')); if (state.contacts[i]) state.contacts[i].phone = e.value.trim(); });
+      }
+    } catch (e) {}
   }
 
   /* 100% TRUE DOM SELF-CLONING CLIENT HTML EXPORT */
-  async function buildClientHtmlClone(clientSiteId, clientPin, resetViews) {
+  function buildClientHtmlClone(clientSiteId, clientPin, resetViews) {
     try {
       collectInputs();
-      const slug = String(clientSiteId || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/^-+|-+$/g, '');
-      const pin = String(clientPin || '').trim();
+      var slug = String(clientSiteId || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/^-+|-+$/g, '');
+      var pin = String(clientPin || '').trim();
       if (slug.length < 3 || !/^\d{4,6}$/.test(pin)) { showToast('वैध Site ID व ४–६ अंकी PIN टाका.'); return; }
 
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-      let newKey = '';
-      for (let i = 0; i < 16; i++) newKey += chars.charAt(Math.floor(Math.random() * chars.length));
-      const encFb = _xe(EP.fb, newKey);
-      const encCn = _xe(EP.cn, newKey);
-      const encPr = _xe(EP.pr, newKey);
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+      var newKey = '';
+      for (var i = 0; i < 16; i++) newKey += chars.charAt(Math.floor(Math.random() * chars.length));
+      var encFb = _xe(EP.fb, newKey);
+      var encCn = _xe(EP.cn, newKey);
+      var encPr = _xe(EP.pr, newKey);
       if (_xd(encFb, newKey) !== EP.fb || _xd(encCn, newKey) !== EP.cn || _xd(encPr, newKey) !== EP.pr) {
         showToast('एन्क्रिप्शन तपासणी अयशस्वी!'); return;
       }
 
-      const pinHash = _hashPin(pin, slug);
-      const exportState = JSON.parse(JSON.stringify(state));
+      var pinHash = _hashPin(pin, slug);
+      var exportState = JSON.parse(JSON.stringify(state));
       exportState._updatedAt = Date.now();
       exportState._rev = 1;
       exportState.pinHash = pinHash;
       if (resetViews) exportState.meta = { realViews: 0 };
 
-      const stEl = document.getElementById('exportStatus');
-      if (stEl) stEl.textContent = 'सर्व्हरवर प्रारंभिक डेटा सिंक होत आहे...';
-      let syncNote = '';
-      try {
-        const res = await fetch(dbUrl(slug), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exportState), cache: 'no-store' });
-        if (resetViews) await fetch(vwUrl(slug), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(0), cache: 'no-store' }).catch(() => {});
-        syncNote = res.ok ? 'सर्व्हरवर सिंक पूर्ण ✅ • ' : ('⚠️ सर्व्हर त्रुटी (' + res.status + ') • ');
-      } catch (e) { syncNote = '⚠️ ऑफलाइन एक्सपोर्ट • '; }
+      setText('exportStatus', 'सर्व्हरवर प्रारंभिक डेटा सिंक होत आहे...');
 
-      const clone = document.documentElement.cloneNode(true);
-      clone.setAttribute('data-theme', (state.config && state.config.theme) || 'bhagva');
-      ['pinModal', 'adminOverlay', 'lightboxModal', 'toastBanner'].forEach((id) => {
-        const e = clone.querySelector('#' + id); if (e) e.classList.remove('open', 'show');
-      });
-      const cb = clone.querySelector('body'); if (cb) cb.style.overflow = '';
-      ['adminTabs', 'adminBody', 'pinError', 'petalsLayer'].forEach((id) => {
-        const e = clone.querySelector('#' + id); if (e) e.innerHTML = '';
-      });
-      const cp = clone.querySelector('#pinInput'); if (cp) { cp.value = ''; cp.removeAttribute('value'); }
-      const co = clone.querySelector('#exportOutput'); if (co) co.textContent = '';
+      fetch(dbUrl(slug), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exportState), cache: 'no-store' })
+        .then(function(res) {
+          if (resetViews) fetch(vwUrl(slug), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(0), cache: 'no-store' }).catch(function() {});
+          return res.ok ? 'सर्व्हरवर सिंक पूर्ण ✅ • ' : ('⚠️ सर्व्हर त्रुटी (' + res.status + ') • ');
+        })
+        .catch(function() { return '⚠️ ऑफलाइन एक्सपोर्ट • '; })
+        .then(function(syncNote) {
+          var clone = document.documentElement.cloneNode(true);
+          clone.setAttribute('data-theme', (state.config && state.config.theme) || 'bhagva');
+          ['pinModal', 'adminOverlay', 'lightboxModal', 'toast'].forEach(function(id) {
+            var e = clone.querySelector('#' + id); if (e) e.classList.remove('open', 'show');
+          });
+          var cb = clone.querySelector('body'); if (cb) cb.style.overflow = '';
+          ['adminTabs', 'adminBody', 'pinError', 'petalLayer'].forEach(function(id) {
+            var e = clone.querySelector('#' + id); if (e) e.innerHTML = '';
+          });
+          var cp = clone.querySelector('#pinInput'); if (cp) { cp.value = ''; cp.removeAttribute('value'); }
+          var co = clone.querySelector('#exportOutput'); if (co) co.textContent = '';
 
-      // Strip master char-code defaults completely from client script
-      const mainSc = clone.querySelector('#app-main-script');
-      if (mainSc) {
-        mainSc.textContent = mainSc.textContent.replace(
-          /\/\*__MASTER_DEFAULTS_START__\*\/[\s\S]*?\/\*__MASTER_DEFAULTS_END__\*\//,
-          'const __MD = null;'
-        );
-      }
+          var mainSc = clone.querySelector('#app-main-script');
+          if (mainSc) {
+            mainSc.textContent = mainSc.textContent.replace(
+              /\/\*__MASTER_DEFAULTS_START__\*\/[\s\S]*?\/\*__MASTER_DEFAULTS_END__\*\//,
+              'var __MD = null;'
+            );
+          }
 
-      const newBoot = {
-        isLockedClient: true,
-        tapRequired: 10,
-        siteId: slug,
-        pinHash: pinHash,
-        encKey: newKey,
-        encFb: encFb,
-        encCn: encCn,
-        encPr: encPr,
-        seedState: exportState
-      };
-      const safeJson = JSON.stringify(newBoot)
-        .replace(/<\//g, '<\\/')
-        .replace(/<!--/g, '<\\!--')
-        .replace(/\u2028/g, '\\u2028')
-        .replace(/\u2029/g, '\\u2029');
-      const bs = clone.querySelector('#app-boot-config');
-      if (bs) bs.textContent = '\nwindow.__APP_BOOT__ = ' + safeJson + ';\n';
+          var newBoot = {
+            isLockedClient: true,
+            tapRequired: 10,
+            siteId: slug,
+            pinHash: pinHash,
+            encKey: newKey,
+            encFb: encFb,
+            encCn: encCn,
+            encPr: encPr,
+            seedState: exportState
+          };
+          var safeJson = JSON.stringify(newBoot)
+            .replace(/<\//g, '<\\/')
+            .replace(/<!--/g, '<\\!--')
+            .replace(/\u2028/g, '\\u2028')
+            .replace(/\u2029/g, '\\u2029');
+          var bs = clone.querySelector('#app-boot-config');
+          if (bs) bs.textContent = '\nwindow.__APP_BOOT__ = ' + safeJson + ';\n';
 
-      const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-      const wrap = document.getElementById('exportWrap');
-      const box = document.getElementById('exportOutput');
-      if (wrap) wrap.classList.remove('hidden');
-      if (box) box.value = fullHtml;
-      if (stEl) stEl.textContent = syncNote + '१००% हुबेहूब क्लाईंट फाईल तयार झाली (१०-टॅप लॉक, रियल-टाईम सिंक).';
+          var fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+          var wrap = $('exportWrap');
+          var box = $('exportOutput');
+          if (wrap) wrap.classList.remove('hidden');
+          if (box) box.value = fullHtml;
+          setText('exportStatus', syncNote + '१००% हुबेहूब क्लाईंट फाईल तयार झाली (१०-टॅप लॉक, रियल-टाईम सिंक).');
 
-      try {
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'saptah-' + slug + '.html';
-        document.body.appendChild(a); a.click();
-        setTimeout(() => { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1200);
-        showToast('क्लाईंट फाईल डाउनलोड झाली!');
-      } catch (e) { showToast('कोड खालील बॉक्समधून कॉपी करा.'); }
-    } catch (e) { console.error(e); showToast('एक्सपोर्ट त्रुटी!'); }
+          try {
+            var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'saptah-' + slug + '.html';
+            document.body.appendChild(a); a.click();
+            setTimeout(function() { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1200);
+            showToast('क्लाईंट फाईल डाउनलोड झाली!');
+          } catch (e) { showToast('कोड खालील बॉक्समधून कॉपी करा.'); }
+        });
+    } catch (e) { showToast('एक्सपोर्ट त्रुटी!'); }
   }
 
-  /* EVENTS */
-  document.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-action]');
-    if (!t) return;
-    const act = t.getAttribute('data-action');
-    if (act === 'toggle-petals') {
-      const l = document.getElementById('petalsLayer');
-      l.classList.toggle('off');
-      const off = l.classList.contains('off');
-      t.classList.toggle('is-on', !off);
-      t.textContent = off ? '🌸 फुले (बंद)' : '🌸 फुले';
-    } else if (act === 'toggle-music') {
-      if (musicWanted) {
-        musicWanted = false;
-        stopMusicEngine();
-        updateMusicBtnUI();
-      } else {
-        musicWanted = true;
-        updateMusicBtnUI();
-        startMusicEngine();
-      }
-    } else if (act === 'select-day') {
-      showAllDays = false; activeDayIdx = Number(t.getAttribute('data-day')); renderDays();
-    } else if (act === 'toggle-all-days') {
-      showAllDays = !showAllDays; renderDays();
-    } else if (act === 'open-lightbox') {
-      const it = (state.gallery || [])[Number(t.getAttribute('data-idx'))];
-      if (!it) return;
-      document.getElementById('lbTitle').textContent = it.caption || 'छायाचित्र';
-      document.getElementById('lbBody').innerHTML = '<img src="' + esc(it.url) + '" alt="' + esc(it.caption || '') + '" /><div style="font-size:13.5px;font-weight:700;color:#fde68a;text-align:center;">' + esc(it.caption || '') + '</div>';
-      openModal('lightboxModal');
-    } else if (act === 'close-lightbox') { closeModal('lightboxModal'); }
-    else if (act === 'share-wa') {
-      const m = '॥ राम कृष्ण हरी ॥\n*' + state.mainTitle + '*\n' + state.village + '\n\nसंपूर्ण वेळापत्रक व अन्नदाते यादी:\n' + location.href;
-      window.open('https://wa.me/?text=' + encodeURIComponent(m), '_blank');
-    } else if (act === 'close-pin') { closeModal('pinModal'); }
-    else if (act === 'submit-pin') {
-      const v = (document.getElementById('pinInput').value || '').trim();
-      if (verifyPin(v)) {
-        closeModal('pinModal'); activeAdminTab = 'main';
-        setSyncPill('ok', 'कनेक्टेड ✅');
-        renderAdminTabs(); renderAdminBody(); openModal('adminOverlay');
-      } else { document.getElementById('pinError').textContent = 'चुकीचा पिन!'; }
-    } else if (act === 'sync-now') {
-      setSyncPill('syncing', 'सिंक होत आहे...');
-      pullCloud(true).then((ok) => { if (ok) { renderAdminBody(); showToast('सर्व्हरवरून ताजा डेटा सिंक झाला ✅'); } else showToast('सर्व्हरशी संपर्क होऊ शकला नाही ⚠️'); });
-    } else if (act === 'close-admin') { closeModal('adminOverlay'); }
-    else if (act === 'admin-tab') { collectInputs(); activeAdminTab = t.getAttribute('data-tab'); renderAdminTabs(); renderAdminBody(); }
-    else if (act === 'admin-day') { collectInputs(); activeAdminDay = Number(t.getAttribute('data-idx')); renderAdminBody(); }
-    else if (act === 'save-admin') { collectInputs(); pushCloud(); }
-    else if (act === 'clear-hero') { state.heroPhoto = ''; renderAdminBody(); renderAll(); showToast('हेडर फोटो काढला!'); }
-    else if (act === 'clear-audio') {
-      state.config.customAudioUrl = ''; state.config.customAudioName = '';
-      const bg = document.getElementById('bgAudio'); if (bg) try { bg.pause(); bg.removeAttribute('src'); } catch (e) {}
-      if (musicWanted) startMusicEngine();
-      renderAdminBody(); pushCloud();
-    } else if (act === 'clear-speaker') { state.speaker.photo = ''; renderAdminBody(); renderAll(); }
-    else if (act === 'clear-day-photo') { if (state.days[activeAdminDay]) state.days[activeAdminDay].photo = ''; renderAdminBody(); renderDays(); }
-    else if (act === 'del-gal') { collectInputs(); state.gallery.splice(Number(t.getAttribute('data-idx')), 1); renderAdminBody(); renderGallery(); }
-    else if (act === 'set-theme') { state.config.theme = t.getAttribute('data-idx'); document.documentElement.setAttribute('data-theme', state.config.theme); renderAdminBody(); }
-    else if (act === 'add-contact') { collectInputs(); state.contacts.push({ name: 'नवीन संपर्क', phone: '' }); renderAdminBody(); }
-    else if (act === 'del-contact') { collectInputs(); state.contacts.splice(Number(t.getAttribute('data-idx')), 1); renderAdminBody(); }
-    else if (act === 'save-pin') {
-      const p = (document.getElementById('inNewDemoPin').value || '').trim();
-      if (!/^\d{4,6}$/.test(p)) { showToast('४–६ अंकी पिन टाका.'); return; }
-      const h = _hashPin(p, EP.siteId); sSet(PIN_STORE, h); state.pinHash = h; pushCloud();
-    } else if (act === 'save-client-pin') {
-      const p1 = (document.getElementById('inCliPin1').value || '').trim();
-      const p2 = (document.getElementById('inCliPin2').value || '').trim();
-      if (!/^\d{4,6}$/.test(p1) || p1 !== p2) { showToast('४–६ अंकी सारखा पिन टाका.'); return; }
-      const h = _hashPin(p1, EP.siteId); sSet(PIN_STORE, h); state.pinHash = h; pushCloud();
-    } else if (act === 'export-client') {
-      buildClientHtmlClone(document.getElementById('expSiteId').value, document.getElementById('expPin').value, document.getElementById('expResetViews').checked);
-    } else if (act === 'copy-export') {
-      const b = document.getElementById('exportOutput'); if (b && b.value) copyText(b.value, 'संपूर्ण HTML कोड कॉपी झाला!');
-    }
-  });
-
-  document.addEventListener('change', async (ev) => {
-    const el = ev.target; if (!el) return;
-    if (el.id === 'inShowYear1') { state.config.showYear1 = el.checked; renderAll(); }
-    else if (el.id === 'inShowYear2') { state.config.showYear2 = el.checked; renderAll(); }
-    else if (el.id === 'inShowLive') { state.config.showLive = el.checked; renderAll(); }
-    else if (el.id === 'inShowViews') { state.config.showViewCounter = el.checked; renderAll(); }
-    else if (el.id === 'admAudioFile' && el.files && el.files[0]) {
-      const st = document.getElementById('admAudioStatus'); if (st) st.textContent = 'संगीत अपलोड होत आहे...';
-      showToast('संगीत अपलोड होत आहे...');
-      const res = await uploadAudioSmart(el.files[0]);
-      if (res.error) { if (st) st.textContent = res.error; showToast(res.error); return; }
-      state.config.customAudioUrl = res.url; state.config.customAudioName = res.name;
-      renderAdminBody();
-      if (musicWanted) startMusicEngine();
-      pushCloud();
-    } else if (el.id === 'inHeroFile' && el.files && el.files[0]) {
-      showToast('फोटो अपलोड होत आहे...');
-      const r = await uploadImageSmart(el.files[0], 1280); state.heroPhoto = r.url; renderAdminBody(); renderAll();
-    } else if (el.id === 'inSpeakerFile' && el.files && el.files[0]) {
-      showToast('फोटो अपलोड होत आहे...');
-      const r = await uploadImageSmart(el.files[0], 720); state.speaker.photo = r.url; renderAdminBody(); renderAll();
-    } else if (el.id === 'inDayPhotoFile' && el.files && el.files[0]) {
-      showToast('फोटो अपलोड होत आहे...');
-      const r = await uploadImageSmart(el.files[0], 720); if (state.days[activeAdminDay]) state.days[activeAdminDay].photo = r.url; renderAdminBody(); renderDays();
-    } else if (el.id === 'inGalFiles' && el.files && el.files.length) {
-      collectInputs();
-      const cap = (document.getElementById('inGalCap') && document.getElementById('inGalCap').value.trim()) || 'सप्ताह क्षणचित्र';
-      const ori = (document.getElementById('inGalOri') && document.getElementById('inGalOri').value) || 'auto';
-      showToast('फोटो जोडले जात आहेत...');
-      const files = Array.prototype.slice.call(el.files);
-      for (let i = 0; i < files.length; i++) {
-        const r = await uploadImageSmart(files[i], 1280);
-        state.gallery.unshift({ url: r.url, caption: cap, aspect: ori === 'auto' ? r.aspect : ori });
-      }
-      renderAdminBody(); renderGallery(); showToast('फोटो जोडला!');
-    }
-  });
-
-  document.addEventListener('DOMContentLoaded', () => {
+  /* EVENT DELEGATION */
+  document.addEventListener('click', function(ev) {
     try {
-      const hz = document.getElementById('heroTapZone');
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+      if (!t) return;
+      var act = t.getAttribute('data-action');
+      if (act === 'toggle-acc') {
+        var box = t.closest('.acc-3d');
+        if (box) box.classList.toggle('open');
+      } else if (act === 'toggle-petals') {
+        var l = $('petalLayer');
+        if (l) {
+          l.classList.toggle('off');
+          var off = l.classList.contains('off');
+          t.classList.toggle('is-on', !off);
+          t.textContent = off ? '🌸 फुले (बंद)' : '🌸 फुले';
+        }
+      } else if (act === 'toggle-music') {
+        if (musicWanted) {
+          musicWanted = false;
+          stopMusicEngine();
+          updateMusicBtnUI();
+        } else {
+          musicWanted = true;
+          updateMusicBtnUI();
+          startMusicEngine();
+        }
+      } else if (act === 'select-day') {
+        showAllDays = false; activeDayIdx = Number(t.getAttribute('data-idx')) || 0; renderDays();
+      } else if (act === 'toggle-all-days') {
+        showAllDays = !showAllDays; renderDays();
+      } else if (act === 'select-live-tab') {
+        activeLiveTab = t.getAttribute('data-idx') === 'youtube' ? 'youtube' : 'video';
+        renderAll();
+      } else if (act === 'open-lightbox') {
+        var it = (state.gallery || [])[Number(t.getAttribute('data-idx'))];
+        if (!it) return;
+        setText('lbTitle', it.caption || 'छायाचित्र');
+        setHtml('lbBody', '<img src="' + esc(it.url) + '" alt="' + esc(it.caption || '') + '" /><div style="font-size:13.5px;font-weight:700;color:#fde68a;text-align:center;">' + esc(it.caption || '') + '</div>');
+        openModal('lightboxModal');
+      } else if (act === 'close-lightbox') { closeModal('lightboxModal'); }
+      else if (act === 'share-wa') {
+        var m = '॥ राम कृष्ण हरी ॥\n*' + state.mainTitle + '*\n' + state.village + '\n\nसंपूर्ण वेळापत्रक व अन्नदाते यादी:\n' + location.href;
+        if (navigator.share) {
+          navigator.share({ title: state.mainTitle, text: m, url: location.href }).catch(function() {
+            window.open('https://wa.me/?text=' + encodeURIComponent(m), '_blank');
+          });
+        } else {
+          window.open('https://wa.me/?text=' + encodeURIComponent(m), '_blank');
+        }
+      } else if (act === 'close-pin') { closeModal('pinModal'); }
+      else if (act === 'submit-pin') {
+        var pi = $('pinInput');
+        var v = pi ? pi.value.trim() : '';
+        if (verifyPin(v)) {
+          closeModal('pinModal'); activeAdminTab = 'main';
+          setSyncPill('ok', 'कनेक्टेड ✅');
+          renderAdminTabs(); renderAdminBody(); openModal('adminOverlay');
+        } else { setText('pinError', 'चुकीचा पिन!'); }
+      } else if (act === 'sync-now') {
+        setSyncPill('syncing', 'सिंक होत आहे...');
+        pullCloud(true).then(function(ok) {
+          if (ok) { renderAdminBody(); showToast('सर्व्हरवरून ताजा डेटा सिंक झाला ✅'); }
+          else showToast('सर्व्हरशी संपर्क होऊ शकला नाही ⚠️');
+        });
+      } else if (act === 'close-admin') { closeModal('adminOverlay'); }
+      else if (act === 'admin-tab') { collectInputs(); activeAdminTab = t.getAttribute('data-tab'); renderAdminTabs(); renderAdminBody(); }
+      else if (act === 'admin-day') { collectInputs(); activeAdminDay = Number(t.getAttribute('data-idx')) || 0; renderAdminBody(); }
+      else if (act === 'save-admin') { collectInputs(); pushCloud(); }
+      else if (act === 'clear-hero') { state.heroPhoto = ''; renderAdminBody(); renderAll(); showToast('हेडर फोटो काढला!'); }
+      else if (act === 'clear-live-video') {
+        state.config.liveVideoUrl = ''; state.config.liveVideoDetectedAspect = '16:9';
+        renderAdminBody(); renderAll(); pushCloud(); showToast('व्हिडिओ काढला!');
+      } else if (act === 'clear-audio') {
+        state.config.customAudioUrl = ''; state.config.customAudioName = '';
+        var bg = $('bgAudio'); if (bg) { try { bg.pause(); bg.removeAttribute('src'); } catch (e) {} }
+        if (musicWanted) startMusicEngine();
+        renderAdminBody(); pushCloud();
+      } else if (act === 'clear-speaker') { state.speaker.photo = ''; renderAdminBody(); renderAll(); }
+      else if (act === 'clear-day-photo') { if (state.days[activeAdminDay]) state.days[activeAdminDay].photo = ''; renderAdminBody(); renderDays(); }
+      else if (act === 'del-gal') { collectInputs(); state.gallery.splice(Number(t.getAttribute('data-idx')), 1); renderAdminBody(); renderGallery(); }
+      else if (act === 'set-theme') { state.config.theme = t.getAttribute('data-idx'); document.documentElement.setAttribute('data-theme', state.config.theme); renderAdminBody(); }
+      else if (act === 'add-contact') { collectInputs(); state.contacts.push({ name: 'नवीन संपर्क', phone: '' }); renderAdminBody(); }
+      else if (act === 'del-contact') { collectInputs(); state.contacts.splice(Number(t.getAttribute('data-idx')), 1); renderAdminBody(); }
+      else if (act === 'save-pin') {
+        var np = $('inNewDemoPin') ? $('inNewDemoPin').value.trim() : '';
+        if (!/^\d{4,6}$/.test(np)) { showToast('४–६ अंकी पिन टाका.'); return; }
+        var h1 = _hashPin(np, EP.siteId); safeLSSet(PIN_STORE, h1); state.pinHash = h1; pushCloud();
+      } else if (act === 'save-client-pin') {
+        var p1 = $('inCliPin1') ? $('inCliPin1').value.trim() : '';
+        var p2 = $('inCliPin2') ? $('inCliPin2').value.trim() : '';
+        if (!/^\d{4,6}$/.test(p1) || p1 !== p2) { showToast('४–६ अंकी सारखा पिन टाका.'); return; }
+        var h2 = _hashPin(p1, EP.siteId); safeLSSet(PIN_STORE, h2); state.pinHash = h2; pushCloud();
+      } else if (act === 'export-client') {
+        buildClientHtmlClone(
+          $('expSiteId') ? $('expSiteId').value : '',
+          $('expPin') ? $('expPin').value : '',
+          $('expResetViews') ? $('expResetViews').checked : true
+        );
+      } else if (act === 'copy-export') {
+        var b = $('exportOutput'); if (b && b.value) copyText(b.value, 'संपूर्ण HTML कोड कॉपी झाला!');
+      }
+    } catch (e) {}
+  });
+
+  document.addEventListener('change', function(ev) {
+    try {
+      var el = ev.target; if (!el) return;
+      if (el.id === 'inShowBadge1') { state.config.showBadge1 = el.checked; renderAll(); }
+      else if (el.id === 'inShowBadge2') { state.config.showBadge2 = el.checked; renderAll(); }
+      else if (el.id === 'inShowLive') { state.config.showLive = el.checked; renderAll(); }
+      else if (el.id === 'inShowViews') { state.config.showViewCounter = el.checked; renderAll(); }
+      else if (el.id === 'inShowFooter') { state.config.showFooter = el.checked; renderAll(); }
+      else if (el.id === 'inLiveVideoAspect') { state.config.liveVideoAspect = el.value; renderAll(); }
+      else if (el.id === 'admLiveVideoFile' && el.files && el.files[0]) {
+        var vfile = el.files[0];
+        setText('admLiveVidDetect', 'व्हिडिओचा आकार तपासला जात आहे...');
+        detectVideoAspect(vfile).then(function(detected) {
+          state.config.liveVideoDetectedAspect = detected;
+          setText('admLiveVidDetect', 'आपोआप ओळखलेला आकार: ' + (detected === '9:16' ? 'उभा (9:16)' : 'आडवा (16:9)'));
+          var pw = $('admLiveVidProgWrap');
+          var pf = $('admLiveVidProgFill');
+          if (pw) pw.classList.remove('hidden');
+          setText('admLiveVidProgTxt', 'अपलोड होत आहे: 0%...');
+          if (pf) pf.style.width = '5%';
+          showToast('व्हिडिओ अपलोड होत आहे...');
+          return uploadVideoWithProgress(vfile, function(pct) {
+            setText('admLiveVidProgTxt', 'अपलोड होत आहे: ' + pct + '%...');
+            if (pf) pf.style.width = pct + '%';
+          });
+        }).then(function(res) {
+          if (!res || res.error) {
+            setText('admLiveVidProgTxt', (res && res.error) || 'अपलोड अयशस्वी');
+            showToast((res && res.error) || 'अपलोड अयशस्वी');
+            return;
+          }
+          var pf2 = $('admLiveVidProgFill');
+          if (pf2) pf2.style.width = '100%';
+          setText('admLiveVidProgTxt', 'अपलोड पूर्ण झाले ✅');
+          state.config.liveVideoUrl = res.url;
+          activeLiveTab = 'video';
+          renderAdminBody();
+          pushCloud();
+        });
+      } else if (el.id === 'admAudioFile' && el.files && el.files[0]) {
+        setText('admAudioStatus', 'संगीत अपलोड होत आहे...');
+        showToast('संगीत अपलोड होत आहे...');
+        uploadAudioSmart(el.files[0]).then(function(res) {
+          if (!res || res.error) { setText('admAudioStatus', (res && res.error) || 'त्रुटी'); showToast((res && res.error) || 'त्रुटी'); return; }
+          state.config.customAudioUrl = res.url; state.config.customAudioName = res.name;
+          renderAdminBody();
+          if (musicWanted) startMusicEngine();
+          pushCloud();
+        });
+      } else if (el.id === 'inHeroFile' && el.files && el.files[0]) {
+        showToast('फोटो अपलोड होत आहे...');
+        uploadImageSmart(el.files[0], 1200).then(function(r) { state.heroPhoto = r.url; renderAdminBody(); renderAll(); });
+      } else if (el.id === 'inSpeakerFile' && el.files && el.files[0]) {
+        showToast('फोटो अपलोड होत आहे...');
+        uploadImageSmart(el.files[0], 720).then(function(r) { state.speaker.photo = r.url; renderAdminBody(); renderAll(); });
+      } else if (el.id === 'inDayPhotoFile' && el.files && el.files[0]) {
+        showToast('फोटो अपलोड होत आहे...');
+        uploadImageSmart(el.files[0], 720).then(function(r) { if (state.days[activeAdminDay]) state.days[activeAdminDay].photo = r.url; renderAdminBody(); renderDays(); });
+      } else if (el.id === 'inGalFiles' && el.files && el.files.length) {
+        collectInputs();
+        var cap = ($('inGalCap') && $('inGalCap').value.trim()) || 'सप्ताह क्षणचित्र';
+        var ori = ($('inGalOri') && $('inGalOri').value) || 'auto';
+        showToast('फोटो जोडले जात आहेत...');
+        var files = Array.prototype.slice.call(el.files);
+        var chain = Promise.resolve();
+        files.forEach(function(f) {
+          chain = chain.then(function() {
+            return uploadImageSmart(f, 1200).then(function(r) {
+              if (r && r.url) state.gallery.unshift({ url: r.url, caption: cap, aspect: ori === 'auto' ? r.aspect : ori });
+            });
+          });
+        });
+        chain.then(function() { renderAdminBody(); renderGallery(); showToast('फोटो जोडला!'); });
+      }
+    } catch (e) {}
+  });
+
+  function boot() {
+    try {
+      var hz = $('heroTapZone');
       if (hz) {
-        hz.addEventListener('click', () => {
+        hz.addEventListener('click', function() {
           tapCount++;
           clearTimeout(tapTimer);
-          tapTimer = setTimeout(() => { tapCount = 0; }, 4500);
+          tapTimer = setTimeout(function() { tapCount = 0; }, tapWindowMs);
           if (tapCount >= reqTaps) {
             tapCount = 0; clearTimeout(tapTimer);
-            document.getElementById('pinInput').value = '';
-            document.getElementById('pinError').textContent = '';
+            var pi = $('pinInput'); if (pi) pi.value = '';
+            setText('pinError', '');
             openModal('pinModal');
           }
         });
@@ -1865,10 +2109,12 @@ window.__APP_BOOT__ = {"isLockedClient":true,"tapRequired":10,"siteId":"selgaon-
       renderAll();
       setInterval(updateCountdown, 1000);
       startSync();
-      // Start background music ON by default (browser autoplay-policy safe)
       startMusicEngine();
-    } catch (e) { console.error(e); }
-  });
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
   </script>
 
